@@ -1,0 +1,40 @@
+/* Five everyday actions stay in the rail. The same controls become a "more" menu on small screens. */
+#nav-more{display:none}
+#nav-extras{display:contents}
+#nav-archive-toggle .ico:last-child{margin-left:auto;transition:transform .16s}
+#nav-archive-toggle[aria-expanded=true] .ico:last-child{transform:rotate(90deg)}
+#nav-archive{display:grid;gap:1px;min-width:0}
+#navigation #nav-archive :is(button,.b9link){font-size:13px;gap:9px;height:35px;white-space:nowrap}
+#navigation #nav-archive .b9link strong{width:19px;text-align:center}
+#navigation #nav-archive .b9link{justify-content:flex-start}
+#navigation #nav-archive-toggle.on-archive{color:var(--brand)}
+#navigation :is(#nav-demo,#nav-relay){color:var(--brand)}
+#navigation :is(#nav-demo,#nav-relay) .ico{color:inherit}
+#navigation :is(#nav-demo,#nav-relay):hover{background:var(--tint)}
+#navigation .guide{min-width:0}
+#navigation .nav-label{margin-top:20px}
+#navigation #nav-archive-toggle{gap:10px}
+#navigation [data-tab="matches"]{letter-spacing:-.12px}
+#quick-result button span{overflow-wrap:anywhere}
+@media(min-width:761px) and (max-height:820px){
+ #navigation .nav-label{margin-top:13px}
+ .rail .rail-bottom{padding-top:11px}
+ .rail:has(#nav-archive:not([hidden])) #navigation button{height:34px;min-height:34px}
+ .rail:has(#nav-archive:not([hidden])) #navigation #nav-archive :is(button,.b9link){height:31px;min-height:31px}
+}
+@media(min-width:761px){
+ .fold #navigation #nav-archive-toggle .ico:last-child{display:none}
+ .fold .rail #navigation #nav-archive :is(button,.b9link){justify-content:center;padding-inline:0}
+ .fold .rail #navigation #nav-archive .b9link span{display:none}
+ .fold .rail #navigation .nav-label{margin-top:10px;margin-bottom:10px}
+}
+@media(max-width:760px){
+ #nav-more{display:flex}
+ .rail #navigation #nav-more.on-archive,.rail #navigation #nav-more[aria-expanded=true]{color:var(--brand);background:var(--tint)}
+ #nav-extras{display:grid;position:absolute;right:8px;bottom:calc(100% + 6px);padding:6px;border:1px solid var(--edge);border-radius:12px;min-width:208px;box-shadow:0 10px 35px #071f2429;background:var(--paper);max-height:calc(100dvh - 88px);overflow-y:auto;overscroll-behavior:contain}
+ .rail #navigation #nav-extras :is(button,.b9link){font-size:14px;gap:11px;display:flex;align-items:center;flex-direction:row;height:42px;min-height:42px;padding:0 12px;justify-content:flex-start}
+ .rail #navigation #nav-extras :is(.long,.b9link span){display:inline}
+ .rail #navigation #nav-extras :is(.short,#nav-archive-toggle){display:none}
+ #nav-archive{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
+}
+@media(prefers-reduced-motion:reduce){#nav-archive-toggle .ico:last-child{transition:none}}

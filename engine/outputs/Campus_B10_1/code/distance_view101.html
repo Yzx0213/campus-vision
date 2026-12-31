@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'none';base-uri 'none';object-src 'none'">
+<title>远景检测与全流程 · 校园跨镜轨迹分析</title>
+<style>
+:root{--ink:#142f3a;--green:#02685e;--mint:#65d2b9;--orange:#b24f24;--muted:#4d6470;--line:#d9e1de;--paper:#f5f6f3;--pale:#e6f1ec}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--green);text-underline-offset:4px}header{background:#12323b;color:#fff;padding-bottom:30px}
+.wrap{width:min(1144px,92%);margin:auto}nav,.filters,.head,.stack,.titlebar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+nav{border-bottom:1px solid #47626a;padding:16px 0;font-size:14px}nav a{color:#d1faf0;text-decoration:none}nav div{display:flex;gap:22px}
+h1,h2,h3,p{margin:0}h1{letter-spacing:.015em;font-size:clamp(29px,4vw,43px);line-height:1.3;margin:8px 0 14px}
+.strap{color:var(--mint);font-size:13px;font-weight:600;letter-spacing:.14em}.head{padding-top:35px}.head p{font-size:15px;color:#d1e4e7;max-width:740px}.head aside{align-self:end;color:#b5d6d5;font-size:14px;text-align:right;padding-bottom:3px}
+.filters{padding:20px 0;gap:12px;justify-content:start}
+label{display:inline-flex;gap:9px;font-size:14px;align-items:center;color:var(--muted)}
+select{font:inherit;color:var(--ink);font-weight:600;max-width:100%;padding:9px 30px 9px 12px;background:white;border:1px solid #b6c7c5;border-radius:6px}
+:focus-visible{outline:3px solid #c05b28;outline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:20px}
+.grid>div{border-right:1px solid var(--line);padding:0 25px}.grid>div:last-child{border-right:none}
+.grid b{display:block;font-size:clamp(22px,2.1vw,32px);font-weight:600;line-height:1.5;color:var(--green);white-space:nowrap}
+.grid small,.dim,.note,footer,p{color:var(--muted);font-size:14px}.grid small{display:block}
+section{border:1px solid var(--line);border-radius:12px;background:white;padding:26px 28px;margin-bottom:19px}
+h2{font-size:22px;line-height:1.42}h2 span{color:var(--green);font-size:14px;font-weight:700;margin-right:12px;letter-spacing:.04em}
+h3{font-size:16px;margin:13px 0 8px}p{margin:8px 0 12px;max-width:940px}.two{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+.tablebox{max-width:100%;overflow-x:auto;margin:10px 0 14px;scrollbar-width:thin}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;text-align:right}
+th{background:#eef2f0;color:#435d64;font-weight:550}td,th{padding:10px 14px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}td:first-child{font-weight:600}tr.chosen td{color:var(--green);font-weight:650;background:#eff9f4}
+.rail{display:grid;grid-template-columns:124px minmax(20px,1fr) 70px;gap:12px;align-items:center;margin:11px 0;font-size:14px}.rail b{text-align:right;font-weight:600}
+.track,.micro{background:#edf0ed;border-radius:3px;overflow:hidden;height:19px}.track i,.micro i{display:block;height:100%;background:#91a9b0}
+.rail.new .track i{background:var(--green)}.rail.old .track i{background:#c56736}.rail.ad .track i{background:#429b92}
+.rail.new{color:var(--green);font-weight:600}.rail.old{color:#93471e;font-weight:600}
+.summary{background:#ecf5f0;border-radius:6px;padding:12px 16px;color:#15594f;font-size:15px;line-height:1.65;margin-top:12px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0 12px}
+.funnel{padding:12px 18px 16px;border:1px solid var(--line);border-radius:9px;min-width:0}.funnel h3{margin:0 0 12px}
+.count{display:flex;justify-content:space-between;gap:3px;font-size:14px;margin-top:11px}.micro{height:8px;margin-top:5px}
+.funnel .micro i{background:#54868c}.funnel .micro:last-child i{background:var(--green)}.funnel.old .micro:last-child i{background:#c56736}
+.funnel b{font-size:16px}.flag{color:var(--orange);font-weight:600}
+details{margin:12px 0 4px}summary{cursor:pointer;font-weight:600;color:var(--green)}footer{padding:5px 0 50px}
+footer a{display:inline-block;margin-right:20px;margin-bottom:6px}footer p{margin-top:8px}option{color:var(--ink)}.note{display:block;margin:7px 0 2px}
+@media(max-width:930px){.two{grid-template-columns:1fr;gap:16px}.head aside{text-align:left}.grid>div{padding:0 15px}.mini{gap:9px}.funnel{padding:10px}.count{font-size:13px}.grid b{font-size:20px}}
+@media(max-width:715px){.grid,.mini{grid-template-columns:1fr}.grid{padding:0}.grid>div{border:none;border-bottom:1px solid var(--line);padding:12px 17px}.grid>div:last-child{border:0}.grid b{font-size:24px}section{padding:18px 14px}h2{font-size:19px}.rail{grid-template-columns:105px minmax(10px,1fr) 62px;gap:7px;font-size:13px}.filters label{display:flex;width:100%;justify-content:space-between}select{max-width:80%}.head{padding-top:22px}nav{gap:8px}.tablebox{margin-right:-6px}td,th{padding:9px 11px}.funnel{padding:14px 16px}.filters{gap:8px}.wrap{width:93%}header{padding-bottom:15px}.summary{padding:10px 12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a href="index.html">← 项目首页</a><div><a href="00_跨镜检索与步态实测.html">步态主测试</a><a href="00_新机位与训练对照.html">机位迁移</a></div></nav>
+<div class="head"><div><div class="strap">SCOUT　/　独立时段追加实验</div><h1>远处的行人能找回多少？</h1>
+<p>比较通用模型、原检测器和增加远景样本后的模型。每一组都从相同的视频画面出发，先看检出与跟踪，再看两路都出现过的人里有多少能跨镜找回。</p></div><aside>12 个机位　·　3 个新时段<br>12,960 帧　·　每秒 10 帧</aside></div></div></header>
+<main class="wrap"><div class="filters">
+<label>范围<select id="scope" aria-label="选择机位范围"></select></label>
+<label>检索<select id="method" aria-label="选择跨镜方法"></select></label>
+<label>轨迹映射<select id="support"><option value=".3">30% 主口径</option><option value=".5">50% 严格口径</option></select></label>
+</div>
+<div class="grid" id="kpi" aria-live="polite"></div>
+<section>
+<div class="titlebar"><h2><span>01</span>分辨率和微调各自贡献多少</h2><label>标注框高度<select id="height"><option value="all">全部有效标注</option><option value="small">低于 50 像素</option><option value="h50">至少 50 像素</option></select></label></div>
+<p>按机位与时段等权平均。长边分辨率相同的两行可直接比较模型。筛选高度时，另一组标注设为忽略区，只影响本节。</p>
+<div class="two"><div><h3>检测 AP50　<small class="dim">条形上限为 100%</small></h3><div id="bars"></div></div><div><h3>定位精度和检出情况</h3><div class="tablebox" id="detection"></div></div></div>
+<div id="effects" class="summary"></div>
+<details><summary>查看小目标位置误差</summary><p>用原始画面高度分段，同一个框只计一次。每个标注框独立检查是否有预测框相交，不要求一一对应，因此比例是定位机会的上限。左、右数值分别为原模型和远景增强模型。</p><div class="tablebox" id="local"></div></details>
+</section>
+<section><h2><span>02</span>检测改善能否延续到单镜轨迹</h2><div id="mot" class="tablebox"></div>
+<p>跟踪使用全部有效框。5 秒同号指连续 50 帧都能匹配同一局部编号。全实测进一步要求这 50 帧都来自观测。换号率以每千次真实匹配计算，单看换号次数会受到跟踪覆盖面影响。</p>
+<div class="note" id="tracknote"></div></section>
+<section><h2><span>03</span>两路都出现过的人里，至少一个方向首选命中多少</h2>
+<p>同一人在不同机位对或不同时段会重复计数。第一行包括短时出现、仅部分可见以及检测器完全没找到的行人。每个时段只要两路各出现过一次就计入，不要求同时可见。</p>
+<div id="funnel" class="mini"></div><div class="summary" id="change"></div>
+<h3>只看有可检索同伴的查询</h3><div id="ranking" class="tablebox"></div>
+<p class="flag">更换检测器后，可评分的查询也会变化。比较系统覆盖率请使用上方共同分母。</p>
+<details><summary>查看各组首选与步态对照</summary><div class="tablebox" id="ablate"></div><p>静止对照重复同一轮廓，打乱对照取五次随机帧序的平均。步态只在具备有效轮廓和足够可比候选时参与前五重排。</p></details>
+</section>
+<section><h2><span>04</span>双向首选有多少值得优先复核</h2><p>以下固定展示自动模式与几何模式。双向首选先要求 A 和 B 互为第一。证据筛选再看相似度、双向分差以及可用的位置约束。未能映射到标注的配对单列，不能据此判定对错。</p>
+<div id="gates" class="tablebox"></div><p>匹配结果仅作候选提示。更严格的筛选器在开发数据上未达到预设支持量与确认率，已停用。原始轨迹保持独立编号。</p></section>
+<section><h2><span>05</span>怎样保证比较一致</h2><p id="protocol"></p><p>本实验在主测试暴露远景漏检后设计，属于独立时段的后续验证。新机位没有参与该检测器的训练，也没有使用这三个时段的标签选择配置。其他时段曾用于观察问题，不能据此推断换校园后的表现。</p>
+<details><summary>查看训练与测试范围</summary><div id="split" class="tablebox"></div><div id="holdout" class="note"></div></details></section>
+<footer><a href="results/distance/detection.csv" download>检测结果 CSV</a><a href="results/distance/tracking.csv" download>跟踪结果 CSV</a><a href="results/distance/pipeline.csv" download>全流程结果 CSV</a><a href="results/distance/pipeline_pairs.csv" download>配对统计 CSV</a><a href="design/distance.json">实验划分</a><a href="复现说明.md">复现说明</a></footer>
+</main><script id="results" type="application/json">__PACK__</script>
+<script>
+'use strict';
+const id=x=>document.getElementById(x),z=JSON.parse(id('results').textContent),P=z.policy;
+const targets={unseen:'未参与检测训练的 8 路',distant:'主测远景 4 路',other:'另 4 路未训练机位',known:'原有 4 路',overall:'全部 12 路',new34:'3 / 4 号',new67:'6 / 7 号',sibling:'9 / 10 号',oblique:'18 / 19 号',plaza:'23 / 24 号广场',corridor:'12 / 15 号走廊'};
+const ranks={osnet:'OSNet 单一外观',appearance:'多帧外观',auto:'无标定自动',portable:'无标定自动对齐',routed:'标定与时空',epipolar:'同步极线约束',learned:'标定与学习打分',learned_free:'无标定学习打分',trained_motion:'标定学习与步态',free_motion:'无标定学习与步态',motion:'标定与步态',auto_motion:'自动与步态'};
+for(const [el,data] of [['scope',targets],['method',ranks]])for(const [k,v] of Object.entries(data))id(el).add(new Option(v,k));
+const arms={old:'原模型',far:'远景增强',adaptive:'自动选择'},scope=()=>id('scope').value;
+const n=v=>v==null?'—':Number(v).toLocaleString('zh-CN',{maximumFractionDigits:1}),pct=(v,a=1)=>v==null?'—':(100*v).toFixed(a)+'%',delta=v=>(v>0?'+':'')+(v*100).toFixed(2);
+const frac=(a,b)=>b?n(a)+' / '+n(b):'—',pair=(a,b)=>a+' → '+b;
+function get(src,keys){return z[src].find(x=>x.scene===scope()&&Object.entries(keys).every(([k,v])=>x[k]===v))||{}}
+function table(out,cols,rows,highlight=-1){
+ const cell=(v,k)=>'<'+k+'>'+(v??'—')+'</'+k+'>';
+ id(out).innerHTML='<table><thead><tr>'+cols.map(h=>cell(h,'th')).join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr'+(i===highlight?' class="chosen"':'')+'>'+r.map(v=>cell(v,'td')).join('')+'</tr>').join('')+'</tbody></table>';
+}
+function update(){
+ const method=id('method').value,cutoff=Number(id('support').value),h=id('height').value;
+ const det=(method,policy='all')=>get('detection',{method,policy}),track=method=>get('tracking',{method}),pipe=arm=>get('pipeline',{arm,method,cutoff}),score=(arm,k=method)=>get('summary',{arm,method:k,cutoff});
+ const grid=[['全部标注的 AP50',det('original').AP50,det('fine').AP50,n(det('fine').frames)+' 帧'],['单镜跟踪 IDF1',track('old').idf1,track('far').idf1,'按机位和时段取平均'],['至少一向首选命中',pipe('old').hit_rate,pipe('far').hit_rate,'共同分母 '+n(pipe('far').gt_common)+' 人次']];
+ id('kpi').innerHTML=grid.map(([title,a,b,c])=>'<div>'+title+'<b>'+pair(pct(a,2),pct(b,2))+'</b><small>原模型 → 远景增强　·　'+c+'</small></div>').join('');
+ const dets=[['stock960','通用 960'],['stock','通用 '+P.side],['original','原模型 960'],['resolution','原模型 '+P.side],['fine960','微调 960'],['fine','微调 '+P.side],['adaptive','自动选择']];
+ const rows=dets.map(([k,label])=>[label,det(k,h),k]);
+ id('bars').innerHTML=rows.map(([label,r,k])=>'<div class="rail '+(k==='original'?'old':k==='fine'?'new':k==='adaptive'?'ad':'')+'"><span>'+label+'</span><div class="track"><i style="width:'+100*(r.AP50||0)+'%"></i></div><b>'+pct(r.AP50,2)+'</b></div>').join('');
+ table('detection',['方法','AP50–95','精确率','召回率'],rows.map(([label,r])=>[label,pct(r.AP50_95),pct(r.precision),pct(r.recall)]),5);
+ const [a,b,c]=['original','resolution','fine'].map(k=>det(k,h).AP50);
+ id('effects').textContent=[a,b,c].every(Number.isFinite)?'原模型提高输入分辨率，AP50 变化 '+delta(b-a)+' 个百分点。在相同高分辨率下改用远景微调模型，再变化 '+delta(c-b)+' 个百分点。精确率和召回率按置信度 0.35 汇总。':'所选高度组没有足够标注。';
+ table('local',['框高','标注框数','存在匹配框 ≥ 0.35','存在匹配框 ≥ 0.05','最佳重叠小于 0.2'],Object.entries({under30:'不足 30', '30_49':'30–49','50_79':'50–79','80_119':'80–119','120plus':'120 及以上'}).map(([segment,label])=>{
+ const both=['original','fine'].map(method=>get('localization',{segment,method,condition:'all'}));
+ const join=k=>both.map(r=>pct(k==='absent'?(r.gt?r.absent/r.gt:null):r[k],2)).join(' → ');
+ return [label,n(both[0].gt),join('chance35'),join('chance05'),join('absent')];
+ }));
+ table('mot',['方案','IDF1','MOTA','跟踪召回','换号','每千次换号','5 秒同号','全实测'],Object.entries({old:'原模型',common:'微调与原跟踪',far:'远景增强',adaptive:'自动选择'}).map(([k,label])=>{
+ const r=track(k);return [label,pct(r.idf1,2),pct(r.mota,2),pct(r.recall),n(r.switches),n(r.switches_per_k),frac(r.continuous,r.windows),frac(r.measured,r.windows)]
+ }),2);
+ id('tracknote').textContent='远景增强采用'+({common:'原 B8 参数，表中中间两行相同。',native:'未校正的检测分数与框位置。',lenient:'原始检测分数、框位置和更宽的关联门槛。'}[P.tracker]);
+ id('funnel').innerHTML=Object.entries(arms).map(([k,label])=>{
+ const r=pipe(k);return '<div class="funnel '+k+'"><h3>'+label+'</h3>'+[['两侧出现',r.gt_common],['两侧有轨迹',r.mapped],['至少一向命中',r.either],['双向都有命中',r.both]].map(([t,q])=>'<div class="count">'+t+'<b>'+n(q)+'</b></div><div class="micro"><i style="width:'+(r.gt_common?q*100/r.gt_common:0)+'%"></i></div>').join('')+'</div>'
+ }).join('');
+ const diff=get('pipeline_pairs',{method:'far/'+method,reference:'old/'+method});
+ id('change').textContent=(cutoff===.3&&diff.records)?'与原模型相比，新增命中 '+n(diff.wins)+' 人次，同时失去 '+n(diff.losses)+' 人次。净变化 '+delta(diff.delta)+' 个百分点。'+(diff.low==null?'人数不足，未估区间。':'按标注身份重采样的 95% 区间为 '+delta(diff.low)+' 至 '+delta(diff.high)+' 个百分点。'):'这里按更严格的轨迹映射条件复算。人次包含在不同机位对或时段再次出现的行人。';
+ table('ranking',['方案','查询命中','Rank-1','Rank-5','检索 mAP','涉及身份'],Object.entries(arms).map(([k,label])=>{const r=score(k);return [label,frac(r.correct,r.n),pct(r.rank1),pct(r.rank5),pct(r.mAP),n(r.identities)]}),1);
+ table('ablate',['方案','基础标定','加入步态','重复单帧','打乱帧序','无标定自动','极线约束'],Object.keys(arms).map(k=>[arms[k],...['routed','motion','still','shuffle_mean','auto','epipolar'].map(m=>pct(score(k,m).rank1,2))]));
+ let gate=[];for(const [a,b] of Object.entries(arms))for(const [m,t] of [['auto','自动'],['epipolar','几何']]){
+ const yes=get('gates',{arm:a,method:m,cutoff}),all=get('gates',{arm:a,method:m+'_mutual',cutoff});
+ gate.push([b+' · '+t,n(all.proposals),n(yes.proposals),n(yes.matches),n(yes.conflicts),n(yes.unresolved),pct(yes.precision_mapped),pct(yes.precision_conservative)])
+ }
+ table('gates',['方案','双向首选','筛选保留','同编号','冲突','未映射','可核对中同号','全部保留中同号'],gate);
+}
+id('protocol').textContent='训练使用序列 2 的十路画面。模型从原 B7 权重出发，依据独立验证片段选择 '+P.side+' 像素作为增强模式输入长边。每路最多抽取 24 个时刻，统计框高低于 80 像素且置信度不低于 0.20 的检测数，除以同置信度检测总数与采样帧数一半之和。自动选择的阈值为 '+P.cut+'，达到阈值即使用增强模式。'+(P.cut>1?'本次自动设置实际始终使用原模型。':P.cut===0?'本次自动设置实际始终使用增强模式。':'')+'极线模式用于同步重叠机位，走廊采用通行时空约束。';
+const split=[];for(const [kind,group] of [['原机位','old'],['补充远景','added']])for(const [k,t] of [['train','训练'],['val','验证']]){
+ const rows=z.training_data.filter(r=>r.split===k&&r.scope===group),sum=key=>rows.reduce((a,r)=>a+r[key],0);
+ split.push([kind,t,rows.map(x=>x.camera).join('、'),n(sum('images')),n(sum('boxes')),n(sum('under50')),pct(sum('under50')/sum('boxes'))])
+}
+table('split',['机位组','用途','编号','图像','保留标注','小于 50','小框占比'],split);
+id('holdout').textContent='测试取序列 1 的 '+Object.values(z.plan.holdout.test).map(([a,b])=>a+'–'+(b-1)+' 帧').join('、')+'。另以序列 2 的 640 帧连续画面挑选跟踪配置。';
+for(const k of ['scope','support','method','height'])id(k).addEventListener('change',update);
+update();
+</script></body></html>

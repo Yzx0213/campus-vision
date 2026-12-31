@@ -1,0 +1,31 @@
+[project]
+name = "campus-mtmct"
+version = "0.1.0"
+description = "Campus Multi-Camera Pedestrian Detection, Tracking, Re-ID and Trajectory Analysis System"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.11.0",
+    "torchvision>=0.26.0",
+    "ultralytics>=8.4.0",
+    "lap>=0.5.14",
+    "opencv-python>=5.1.0",
+    "numpy>=2.0.0",
+    "scipy>=1.14.0",
+    "scikit-learn>=1.6.0",
+    "pandas>=2.2.0",
+    "pyyaml>=6.0.0",
+    "matplotlib>=3.9.0",
+    "pillow>=11.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "python-multipart>=0.0.9",
+    "httpx2>=2.18.1",
+    "motmetrics>=1.4.0",
+    "huggingface-hub>=0.25.0",
+    "tqdm>=4.66.0",
+    "pydantic>=2.10.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "web*"]

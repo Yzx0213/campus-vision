@@ -1,0 +1,71 @@
+// Diagnostic display derived from the exported measurements. No model changes.
+function collectInput(side){
+ const stream=m.streams[side],tracks=t.filter(r=>r.side===side),queried=p.filter(r=>byId.get(r.query)?.side===side);
+ const h=[],counts=[];let searchable=0;
+ for(const tr of tracks){
+   let real=0;
+   if(tr.searchable)searchable++;
+   for(const point of tr.points){
+     if(point[5])continue;
+     real++;h.push(point[4]*stream.height);
+   }
+   counts.push(real);
+ }
+ h.sort((x,y)=>x-y);
+ const v=m.gait_summary?.[side],n=h.length;
+ const hits=(...states)=>queried.filter(o=>states.includes(o.state)).length;
+ return {
+   camera:side?'B':'A',width:stream.width,height:stream.height,fps:stream.fps??null,hz:m.sample_rate,
+   tracks:tracks.length,measured:n,median_px:n?+((h[(n-1)>>1]+h[n>>1])/2).toFixed(1):null,
+   under50:h.filter(x=>x<50).length,have24:counts.filter(k=>k>=24).length,searchable,
+   attempted:v?.tried??null,passed:v?.passed??null,initial:v?.single??null,
+   retry:v?.retry??null,adaptive:v?.adaptive??null,any:v?.unique??null,queries:queried.length,
+   compared:hits('same','different'),changed:queried.filter(o=>o.gait!==o.base).length,
+   missing:hits('missing'),few:hits('single'),scale:hits('scale'),off:hits('off')
+ };
+}
+function showInput(){
+ const both=[collectInput(0),collectInput(1)],sum=k=>both.reduce((a,q)=>a+q[k],0);
+ const frac=(k,n)=>n&&k!=null?k+' / '+n:'—',dash=k=>k??'—',guide=[];
+ const tag=(parent,name,text)=>{const o=document.createElement(name);if(text!=null)o.textContent=text;parent.appendChild(o);return o};
+ el('inputStatus').textContent=m.synthetic?'合成自测，未运行步态网络':sum('queries')?'可比较步态的查询 '+frac(sum('compared'),sum('queries'))+'　首选变化 '+sum('changed'):'没有可供两路比较的查询';
+ for(const r of both){
+   const box=tag(el('inputGrid'),'article');
+   tag(box,'h3','机位 '+r.camera+'　'+r.width+' × '+r.height);
+   const row=(label,val)=>{const div=tag(box,'div');div.className='qline';tag(div,'span',label);tag(div,'span',val)};
+   row('源帧率 / 分析帧率',dash(r.fps!=null?+r.fps.toFixed(2):null)+' / '+r.hz);
+   row('可检索 / 全部轨迹',r.searchable+' / '+r.tracks);
+   row('实测至少 24 帧的轨迹',frac(r.have24,r.tracks));
+   row('实测框高度中位数',r.median_px==null?'—':r.median_px+' 像素');
+   row('低于 50 像素的实测框',r.measured?frac(r.under50,r.measured)+'（'+(100*r.under50/r.measured).toFixed(1)+'%）':'—');
+   if(r.attempted!=null){
+     row('合格 / 尝试的步态窗',r.passed+' / '+r.attempted);
+     row('首窗合格的轨迹',frac(r.initial,r.searchable));
+     row('增加补窗后合格',frac(r.retry,r.searchable));
+     row('自适应窗合格',frac(r.adaptive,r.searchable));
+     row('任一窗合格',frac(r.any,r.searchable));
+   }else row('步态窗口评估','未运行');
+   row('本侧查询可比较步态',frac(r.compared,r.queries));
+   row('首选缺少可靠步态',frac(r.missing,r.queries));
+   row('可比候选不足',frac(r.few,r.queries));
+   row('首选变化',frac(r.changed,r.queries));
+   if(!r.searchable)guide.push(r.camera+' 路没有可检索轨迹，先检查画面范围和选取时段。');
+   else if(r.median_px!==null&&r.median_px<50)guide.push(r.camera+' 路多数实测框较小，建议核对原图与远景检测效果。');
+   if(r.searchable&&!r.have24)guide.push(r.camera+' 路每条轨迹实测不足 24 帧，试用更长的连续片段，并检查遮挡或轨迹断裂。');
+   else if(r.searchable&&r.any===0)guide.push(r.camera+' 路没有通过检查的轮廓窗口，请检查全身是否可见、轮廓是否分离。');
+ }
+ if(m.synthetic)guide.splice(0,guide.length,'合成记录仅用于检查界面，数值不代表真实的推理表现。');
+ else if(m.sample_rate<9.999)guide.unshift('分析帧率低于每秒 10 帧，已停用步态。');
+ else if(m.gait==='off')guide.unshift('本次主动关闭步态，仍可查看基础排序。');
+ else if(sum('scale'))guide.push('缺少匹配的分数尺度，保留基础排序。');
+ else if(sum('missing')||sum('few'))guide.push('首选缺少可靠步态或可比候选不足时，请查看基础排序。');
+ if(!m.synthetic&&sum('compared'))guide.push('可比较表示首选和至少一个其他候选有合格步态。请在检索表中核对首选变化，变化本身不代表改对。');
+ el('inputAdvice').textContent=guide.join(' ')||'先核对两路时刻与共同可见区域，再比较候选。';
+ el('exportQuality').onclick=()=>{
+   const cols=Object.keys(both[0]),lines=[['sample_id','synthetic',...cols].join(',')];
+   for(const row of both)lines.push([packet,m.synthetic?1:0,...cols.map(k=>row[k]??'')].join(','));
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+   a.download='quality_'+packet+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ };
+}
+showInput();

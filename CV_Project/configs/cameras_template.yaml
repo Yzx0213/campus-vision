@@ -1,0 +1,37 @@
+# SCOUT Multi-Camera Topology & ROI Configuration Template
+# Fill in exact camera IDs and calibration paths after inspecting the extracted SCOUT dataset.
+
+dataset:
+  name: SCOUT
+  root: ${PROJECT_ROOT}/Datasets/SCOUT
+  fps: 10
+  resolution: [1920, 1080]
+  sequence: sequence_01  # placeholder; update after extract
+
+cameras:
+  - id: cam_01
+    label: "Camera 01 (Campus Plaza)"
+    frames_dir: ${PROJECT_ROOT}/Datasets/SCOUT/images/cam_01
+    video_path: null
+    calibration_yaml: ${PROJECT_ROOT}/Datasets/SCOUT/calibration/cam_01.yaml
+    rois:
+      - name: plaza_main
+        polygon: [[100, 300], [1800, 300], [1800, 1050], [100, 1050]]
+
+  - id: cam_02
+    label: "Camera 02 (Adjacent Walkway)"
+    frames_dir: ${PROJECT_ROOT}/Datasets/SCOUT/images/cam_02
+    video_path: null
+    calibration_yaml: ${PROJECT_ROOT}/Datasets/SCOUT/calibration/cam_02.yaml
+    rois:
+      - name: walkway_entry
+        polygon: [[150, 280], [1750, 280], [1750, 1050], [150, 1050]]
+
+# Directed or undirected camera adjacency edges for spatio-temporal candidate filtering.
+topology:
+  - from: cam_01
+    to: cam_02
+    overlap: true
+    t_min_sec: 0.0
+    t_max_sec: 15.0
+    bidirectional: true

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';connect-src 'none'">
+<title>__TITLE__ · 校园跨镜分析</title>
+<style>
+:root{--fg:#112f38;--sub:#48616b;--line:#d4dfdc;--teal:#056658;--light:#e5f2ed;--wash:#f5f7f5}
+*{box-sizing:border-box}
+body{background:var(--wash);font:16px/1.86 "Segoe UI","Microsoft YaHei",sans-serif;margin:0;color:var(--fg);font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-decoration:underline;text-decoration-color:#89b4a9;text-underline-offset:4px}
+a:hover{color:#96400b}a:focus-visible,button:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid #de934b;outline-offset:3px}
+header{background:var(--fg);color:white}
+.wrap{width:min(1270px,93%);margin:auto}
+.line,nav,footer{display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.line{padding:19px 0;font-size:14px;min-height:76px}.line a{color:white;text-decoration:none}.line .brand{font-weight:650}.brand b{color:#88e4cd;letter-spacing:.05em;margin-right:14px}
+nav a{padding:4px 9px;border-radius:6px;white-space:nowrap}nav a[aria-current],nav a:hover{background:#28505a;color:#b1f5df}
+main{display:grid;grid-template-columns:minmax(202px,254px) minmax(0,1fr);gap:clamp(18px,3.6vw,50px);align-items:start;padding:28px 0 55px}
+aside{position:sticky;top:24px;color:var(--sub);align-self:start;max-height:calc(100vh - 53px);overflow:auto;scrollbar-width:thin;scrollbar-color:#c2d5cf transparent}
+aside>a,aside h2{display:block;font-size:14px;padding:6px 11px;margin:0}
+aside .h3{padding-left:24px;font-size:13px}
+aside a{text-decoration:none;line-height:1.65;border-left:2px solid var(--line);color:var(--sub)}
+aside a.current{border-color:var(--teal);background:var(--light);color:#00574c;font-weight:600}
+aside h2{margin-bottom:8px}aside .down{font-size:13px;margin:20px 0 7px;color:var(--teal);border:0}
+article{min-width:0;background:white;border:1px solid #e1e8e4;padding:clamp(22px,3.2vw,52px);border-radius:12px;overflow-wrap:anywhere}
+article .meta{font-size:13px;color:var(--teal);font-weight:650;letter-spacing:.05em}
+h1,h2,h3{font-weight:680;line-height:1.48;text-wrap:pretty;scroll-margin-top:20px}
+h1{font-size:clamp(26px,2.5vw,34px);margin:11px 0 20px;max-width:24em}article h2{font-size:22px;margin:39px 0 19px;border-top:1px solid var(--line);padding-top:24px}
+article h3{font-size:18px;margin:30px 0 14px;color:#0e524f}
+p{margin:13px 0}ul,ol{padding-left:1.6em;margin:12px 0}li{margin:.6em 0}li::marker{color:#006757;font-weight:600}
+.scroll{max-width:100%;overflow:auto;scrollbar-color:#a6c6bf var(--wash);border:1px solid var(--line);border-radius:8px;margin:20px 0}
+table{border-spacing:0;width:100%;font-size:14px;line-height:1.65}
+td,th{padding:10px 13px;border-bottom:1px solid #e0e9e4;min-width:5.2em;max-width:25em;word-break:normal;overflow-wrap:normal;text-align:left}
+tr:nth-child(even)>*{background:#f4f8f5}tbody tr:last-child>*{border-bottom:0}
+th{background:#ecf4f0;color:#164d48;font-weight:650;white-space:nowrap}td{background:white}
+tbody th,thead th:first-child{position:sticky;left:0;box-shadow:1px 0 0 var(--line);background:#f5f8f6}
+thead th:first-child{background:#ecf4f0}tr:hover>*{background:#e4f3ed}
+td code{white-space:nowrap}td a{overflow-wrap:anywhere}
+.prose th,.prose td,.prose td code,.prose th code{white-space:normal;overflow-wrap:anywhere}
+.prose th:first-child{min-width:9em;max-width:23em}
+.prose td{min-width:12em}
+tbody th{white-space:normal;max-width:17em;overflow-wrap:anywhere}
+@media(max-width:700px){.prose th:first-child{position:static;min-width:7.5em;max-width:11em}.prose td{min-width:9em}.prose code{font-size:12px}}
+pre,code{font:14px/1.72 Consolas,"Microsoft YaHei",monospace}code{border-radius:4px;background:#eff5f2;color:#07534e;padding:1px 4px}
+pre{background:#17313c;color:#d7faef;padding:17px 20px;overflow:auto;border-radius:8px}pre code{color:inherit;padding:0;background:none}
+details.answer{border-block-end:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:650;color:#114f4c;padding:9px 3px}summary::marker{color:#178675}
+details[open] p{border-left:3px solid #92c5b8;margin:4px 0 13px 7px;padding-left:16px}
+button{font:14px "Microsoft YaHei",sans-serif;cursor:pointer;color:var(--teal);border:1px solid #c6d8d3;background:white;border-radius:6px;padding:8px 13px;margin:0 0 9px}
+footer{border-top:1px solid var(--line);font-size:14px;padding:18px 0 28px;color:var(--sub)}
+@media(max-width:850px){.line{display:block}.brand{display:block;margin-bottom:12px}nav{justify-content:flex-start;gap:4px 7px}nav a{padding:4px 6px}
+main{display:block;padding-block:16px}aside{position:static;max-height:228px;margin-bottom:18px}aside>a{padding:4px 10px}aside .down{margin-top:10px}
+article{padding:21px 16px}p,li,summary{font-size:15px}article h2{font-size:20px}article h3{font-size:17px}td,th{font-size:13px;padding:8px 10px}}
+@media print{header,aside,footer,button{display:none}main{display:block;padding:0}.wrap{width:100%}article{border:0;padding:0}body{background:white;font-size:10.5pt}h1,h2,h3,summary{break-after:avoid}tr,details{break-inside:avoid}.scroll{overflow:visible;border:0}td,th{padding:3px 4px;white-space:normal;font-size:8pt;min-width:0;overflow-wrap:anywhere}pre{white-space:pre-wrap}pre,pre code{color:black;background:white}code{font-size:9pt}}
+</style>
+</head>
+<body id="top"><header><div class="line wrap"><a class="brand" href="index.html"><b>← B10.1</b>校园跨镜分析</a><nav aria-label="阅读材料">__TABS__</nav></div></header>
+<main class="wrap"><aside aria-label="本页目录"><h2>本页目录</h2>__TOC__<a class="down" href="__LABEL__" download>下载 Markdown 原文 ↓</a></aside>
+<article><div class="meta">计算机视觉　/　选题 5　/　__TITLE__</div>__BODY__</article></main>
+<footer class="wrap"><a href="index.html">← 回到成果首页</a><a href="#top">回到页首 ↑</a></footer>
+<script>
+const toc=[...document.querySelectorAll('aside a[href^="#"]')];
+const high=toc.map(a=>document.getElementById(a.hash.slice(1)));
+let selected=-2;
+function show(){
+ let current=high.findLastIndex(h=>h.getBoundingClientRect().top<110);
+ if(current===selected)return;
+ selected=current;
+ toc.forEach((a,i)=>a.classList.toggle('current',i===current));
+ const a=toc[current],side=document.querySelector('aside');
+ if(a&&innerWidth>850){
+  const y=a.offsetTop-side.scrollTop;
+  if(y<32||y>side.clientHeight-64)side.scrollTop=a.offsetTop-side.clientHeight*.3;
+ }
+}
+window.addEventListener('scroll',show,{passive:true});show();
+const answers=[...document.querySelectorAll('.answer')],ctrl=document.getElementById('all');
+function state(){
+ const open=answers.every(a=>a.open);
+ ctrl.setAttribute('aria-pressed',String(open));ctrl.textContent=open?'收起全部回答':'展开全部回答';
+}
+if(ctrl){
+ ctrl.onclick=()=>{const value=ctrl.getAttribute('aria-pressed')!=='true';answers.forEach(a=>a.open=value);state()};
+ answers.forEach(a=>a.addEventListener('toggle',state));
+ let saved=[];
+ window.onbeforeprint=()=>{saved=answers.map(a=>a.open);answers.forEach(a=>a.open=true)};
+ window.onafterprint=()=>{answers.forEach((a,k)=>a.open=!!saved[k])};
+}
+</script></body></html>

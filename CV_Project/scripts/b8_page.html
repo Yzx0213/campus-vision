@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>校园视迹 · B8 身份连续性与跨镜复核</title>
+<style>
+:root{--ink:#192e30;--green:#00695e;--line:#dbe4e2;--muted:#586e70;--hot:#a74d1b;--mist:#f1f5f3;--bg:#f5f7f5;--teal:#0c796b;--sand:#fff4de}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.62 'Segoe UI','Microsoft YaHei UI','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}button,select,a,.file{cursor:pointer;touch-action:manipulation}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}button,select,.file{background:white;border:1px solid #cad9d6;border-radius:9px;padding:8px 14px;line-height:1.45}
+button:hover,.file:hover,select:hover{border-color:var(--green);color:var(--green)}button:focus-visible,select:focus-visible,a:focus-visible,.file:focus-within{outline:3px solid #e4a445;outline-offset:3px}
+button[aria-pressed=true],button.on,.action{background:var(--green);color:#fff;border-color:var(--green)}.action:hover{background:#01564e;color:white}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.1vw,36px);letter-spacing:-.02em;line-height:1.32}h2{font-size:21px;line-height:1.4}h3{font-size:16px}p{color:var(--muted)}
+[hidden]{display:none!important}.wrap{max-width:1300px;margin:auto;padding:0 36px}
+.header{background:#102e30;color:#fff}.header .wrap,.brand,.nav,.flex,.opts,.pillrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.header .wrap{min-height:72px;justify-content:space-between}.brand{font-size:19px;font-weight:700;letter-spacing:.06em}.brand svg{width:34px;height:34px}
+.brand small{color:#9bcec4;border-left:1px solid #446363;padding-left:15px;font-size:12px;font-weight:500;letter-spacing:.08em}
+.nav{gap:6px}.nav button{background:transparent;border:0;color:#cbe0db;font-size:14px;padding:9px 17px}
+.nav button[aria-pressed=true]{color:white;background:#295153}.nav a{color:#ace0cf;border-left:1px solid #496967;padding:1px 0 1px 20px;margin-left:10px;font-size:14px}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:32px 0 22px;flex-wrap:wrap}.intro p{margin-top:8px}.intro .flex{gap:8px} .caption{font-size:13px;color:var(--muted)}
+.eyebrow{font-size:12px;color:var(--green);text-transform:uppercase;letter-spacing:.11em;font-weight:700;margin-bottom:7px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.panel,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:23px;min-width:0}
+.card{padding:17px 20px}.card .label{font-size:14px;color:#506668;font-weight:600}.big{font:600 34px/1.35 'Segoe UI',sans-serif;letter-spacing:-.03em;margin:5px 0 8px}
+.small{font-size:13px}.good{color:var(--green)}.bad{color:var(--hot)}.note{background:var(--sand);color:#80501c;font-size:14px;border:1px solid #f0dbb8;border-radius:10px;padding:12px 16px}
+.tag{font-size:12px;display:inline-block;background:#e5f4ee;color:#076b5e;border-radius:6px;padding:3px 8px;white-space:nowrap;font-weight:600}
+.tag.check{background:var(--sand);color:#864714}.flex{justify-content:space-between}.block{margin:16px 0}.double{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.gap{margin-top:15px}.head{margin-bottom:16px}
+.tabs{display:flex;background:var(--mist);padding:4px;border-radius:10px;gap:4px}.tabs button{background:transparent;min-width:45px;border:0;font-size:14px;padding:6px 12px}.tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #1e424022;color:var(--green);font-weight:700}
+.progress{height:10px;background:#edf2f1;border-radius:6px;overflow:hidden;flex:1}.progress b{display:block;background:#9ab5af;height:100%;border-radius:6px}.b8 .progress b{background:#007e6b}.line{display:flex;align-items:center;gap:14px;font-size:14px;margin:12px 0}
+.line strong{font-size:15px;min-width:72px;text-align:right}.line span:first-child{width:82px}.line small{min-width:75px;color:var(--muted);text-align:right}
+.scroller{overflow:auto}table{width:100%;border-spacing:0;text-align:right;white-space:nowrap;font-size:14px}th,td{padding:10px 11px;border-bottom:1px solid #e4ebea}th{background:#f2f6f4;font-size:13px;font-weight:600;color:var(--muted)}
+tr:last-child td{border-bottom:0}td:first-child,th:first-child{text-align:left}.highlight td{background:#f0f8f5;font-weight:600}.muted,.muted td{color:#637878}
+.sep{border-top:1px solid var(--line);margin:16px 0}.foot{border-top:1px solid var(--line);margin:28px 0;padding:16px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.toolbar label{display:grid;gap:5px;font-size:13px;color:var(--muted);min-width:0}.toolbar select{font-size:14px;color:var(--ink);max-width:100%}
+.opts{gap:8px}.opts button,.opts .file{font-size:14px}.viewer{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:16px;margin:16px 0}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}.profile{min-width:0}.profile .flex{gap:6px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:14px 0 6px}.strip img{width:100%;display:block;border-radius:6px}
+figure{margin:0}figcaption{font-size:12px;color:#506566;text-align:center;margin:4px 0}.timeline{position:relative;height:8px;background:#e1e9e6;border-radius:5px;margin:10px 0 6px}
+.timeline i{height:100%;display:block;position:absolute;min-width:3px;background:#359789;border-radius:6px}.candidate{width:100%;display:flex;align-items:center;text-align:left;gap:12px;padding:8px 12px;margin:7px 0;border-color:var(--line)}
+.candidate[aria-pressed=true]{background:#e3f3ed;color:var(--ink);border-color:#0c806c;box-shadow:inset 3px 0 #0c806c}.candidate img{width:33px;height:56px;border-radius:5px}.candidate .idx{font-size:13px;font-weight:650;color:var(--green)}.candidate em{margin-left:auto;font-style:normal;font-size:13px;color:var(--green)}.candidate b{font-size:15px}.candidate small{font-size:12px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--mist);padding:14px;border-radius:10px}.metrics b{display:block;font-size:19px}.metrics span{color:var(--muted);font-size:13px}
+.opts .danger{color:var(--hot)}.opts .danger[aria-pressed=true]{background:#954315;color:white;border-color:#954315}.results{margin:12px 0 0;font-size:14px;color:#00685b;min-height:23px}
+@media(max-width:1000px){.wrap{padding:0 22px}.cards{grid-template-columns:repeat(2,1fr)}.double,.viewer{grid-template-columns:1fr}.profile{max-width:350px}.compare{justify-items:center}.header .wrap{padding-top:13px;padding-bottom:13px}.viewer .compare{justify-items:stretch}.intro{margin-top:20px}.panel{padding:17px}.big{font-size:30px}}
+@media(max-width:600px){.wrap{padding:0 12px}.card{padding:13px}.cards{gap:9px}.big{font-size:28px}.intro{gap:12px}.nav button{padding:7px 11px}.nav a{margin-left:0;padding-left:9px}.brand{font-size:17px}.compare{gap:10px}.strip{display:flex;overflow-x:auto;gap:3px}.strip figure{flex:0 0 70%}.header .wrap{gap:9px}h2{font-size:18px}.metrics{padding:10px;gap:6px}.metrics span{font-size:12px}.line{gap:7px}.line span:first-child{width:68px}.line small{min-width:55px}.line strong{min-width:62px}.opts{gap:6px}.opts button,.opts .file{padding:7px 10px}.profile h3{font-size:14px}.small,.caption{font-size:12px}.intro p{font-size:14px}.toolbar label{max-width:100%}select{padding:7px 9px}.panel{padding:14px}}
+@media print{.header,.opts,.toolbar,.tabs,.foot a,button{display:none!important}body{background:white}.panel,.card{break-inside:avoid}.wrap{padding:0}.double{display:block}.panel{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<header class="header"><div class="wrap"><div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="#94e7ca" stroke-width="2.4" stroke-linecap="round"><path d="M4 13V6Q4 4 6 4H13M23 4H30Q32 4 32 6V13M4 23V30Q4 32 6 32H13M23 32H30Q32 32 32 30V23"/><circle cx="18" cy="15" r="4"/><path d="M11 26Q18 16 25 26"/></svg>校园视迹<small>SCOUT &nbsp; / &nbsp; B8</small></div><nav class="nav"><button data-tab="results" aria-pressed="true">实验结果</button><button data-tab="review" aria-pressed="false">跨镜复核</button><a id="home">视频回放 ↗</a></nav></div></header>
+<main class="wrap">
+<section id="results">
+<div class="intro"><div><div class="eyebrow">01 &nbsp; / &nbsp; Identity continuity</div><h1>同一个人，能跟多久？</h1><p id="intro"></p></div><div class="flex"><label for="split" class="caption">评估片段</label><select id="split"><option value="test">原测试 · 4,800 帧</option><option value="fresh">原复测 · 4,800 帧</option><option value="hold">新增短片 · 2,400 帧</option><option value="transfer">新增时段 · 4,800 帧</option></select></div></div>
+<div id="summary"></div>
+<div class="panel block"><div class="flex"><div><div class="eyebrow">02 &nbsp; / &nbsp; Cross-camera retrieval</div><h2>在另一台相机中，谁排在第一位？</h2></div><button data-tab="review" class="action">查看候选画面 ↗</button></div>
+<p class="gap small">同一行的三个方法使用相同查询和完整候选库。切换跟踪器后，轨迹和可评估身份会变化。每个方向先求平均，再把两个方向等权平均。</p>
+<div class="scroller gap" id="cross"></div>
+<div class="note gap" id="warning"></div>
+<details class="gap small"><summary>查看评估口径与局限</summary><p class="gap">系统采用固定机位，四路均按 10 帧每秒处理。检测器固定为 B7 的校园微调权重。单镜 IDF1、MOTA、召回率按四台相机等权平均，换号和中断为四机总数，换号率按成功匹配的行人帧合并计算。时间窗按同一真实标注连续可见的帧切分，保留完全漏跟的窗口，舍弃不足一个窗口的尾段。严格连续要求每帧都匹配同一预测编号，允许明确标记的插值框。跨镜排序仅供诊断，SCOUT 这一段的跨镜身份标签可靠性存疑。新增片段在选参后评分，机位相同，可能出现相同的行人。B8 使用前后帧，适用于离线回放。</p></details></div>
+</section>
+<section id="review" hidden>
+<div class="intro"><div><div class="eyebrow">03 &nbsp; / &nbsp; Candidate review</div><h1>跨镜候选复核</h1><p>对照原测试片段的脱敏画面与时间。复核结果单独保存，不会修改原评分或自动重写编号。</p></div><div class="opts"><span id="progress" class="tag"></span><button class="action" id="export">导出复核 CSV</button></div></div>
+<div class="toolbar panel"><label>场景<select id="place"><option value="plaza">广场 · 重叠视野</option><option value="corridor">走廊 · 存在盲区</option></select></label><label>轨迹来源<select id="version"><option value="B8">B8 连续跟踪</option><option value="B7">B7 原轨迹补查</option></select></label><label>查询方向<select id="dir"></select></label><label>查询范围<select id="filter"><option value="all">全部轨迹</option><option value="mutual">双向首选</option><option value="auto">模型已合并</option></select></label><label>查询轨迹<select id="query"></select></label><div class="opts"><button id="prev">上一条</button><button id="next">下一条</button></div></div>
+<div class="viewer"><div class="panel" id="pairview"></div><aside class="panel" id="rank"></aside></div>
+<div class="note" id="disclaimer"></div>
+</section>
+<footer class="foot"><span>校园场景跨摄像头行人检测与轨迹分析 &nbsp; / &nbsp; v1.1.10 &nbsp; / &nbsp; 仅限课程组内</span><span>含脱敏图像 · 请勿对外发布</span></footer>
+</main>
+<script id="payload" type="application/json">__B8_JSON__</script>
+<script>'use strict';
+const d=JSON.parse(document.getElementById('payload').textContent);
+const $=id=>document.getElementById(id), q=s=>document.querySelectorAll(s), fmt=(x,k=2)=>x==null?'—':Number(x).toFixed(k), pct=x=>x==null?'—':fmt(100*x)+'%', sec=x=>fmt(x/10,1)+' s', n=x=>Number(x).toLocaleString('zh-CN');
+const server=location.protocol==='file:'?'http://127.0.0.1:8020/':'/';
+const runurl=(place,frame=0)=>server+'?run=scout_'+place+'_b8&frame='+frame+'#sync';
+$('home').href=runurl('plaza');
+function tabs(tab){
+ $('results').hidden=tab!=='results';$('review').hidden=tab!=='review';
+ q('.nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab?'true':'false'));
+ if(tab==='review'&&!$('query').options.length)updatePlace();
+ window.scrollTo(0,0);
+}
+q('[data-tab]').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.tab;tabs(b.dataset.tab)}));
+window.addEventListener('hashchange',()=>tabs(location.hash==='#review'?'review':'results'));
+const versionLabel=x=>x==='B8'?'B8 新轨迹':'B7 原轨迹';
+const sceneLabel=x=>x==='plaza'?'广场':'走廊';
+const desc={test:'原测试时段，四路各 120 秒。检测器固定，比较同一批行人框上的跟踪结果。',fresh:'原复测时段，四路各 120 秒。这个时段的 B7 表现已知。',hold:'新增短片，四路各 60 秒。参数锁定后评分。',transfer:'新增时段，四路各 120 秒。交换两组机位的测试时段，参数锁定后评分。'};
+let duration=5;
+function table(header,body){return '<table><thead><tr>'+header.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body.join('')+'</tbody></table>'}
+function row(cells,cl=''){return '<tr class="'+cl+'">'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
+function change(a,b,invert=false){
+ const z=b-a;return '<span class="'+(z===0?'':(z>0)!==invert?'good':'bad')+'">'+(z>0?'+':'')+z+'</span>'
+}
+function card(label,a,b,percent=false,invert=false){
+ const f=percent?pct:n,delta=percent?(b-a)*100:b-a;
+ const tone=(b>a)!==invert?'good':'bad';
+ return '<article class="card"><div class="label">'+label+'</div><div class="big">'+f(b)+'</div><div class="caption">B7 '+f(a)+' &nbsp; <b class="'+(delta===0?'':tone)+'">'+(delta>0?'+':'')+(percent?fmt(delta)+' 个百分点':n(delta))+'</b></div></article>'
+}
+function line(label,value,total,tag=''){
+ return '<div class="line '+tag+'"><span>'+label+'</span><div class="progress"><b style="width:'+100*value/total+'%"></b></div><small>'+value+' / '+total+'</small><strong>'+pct(value/total)+'</strong></div>'
+}
+function show(){
+ const split=$('split').value, sub=k=>d[k].filter(r=>r.part===split);
+ $('intro').textContent=desc[split];
+ const [a,b]=sub('mot'),[u,v]=sub('windows').filter(x=>x.seconds===duration);
+ let cams=[12,15,23,24].map(c=>{
+   const [x,y]=sub('cam').filter(r=>r.cam===c);
+   return row(['机位 '+c,pct(x.IDF1),pct(y.IDF1),x.IDSW+' → '+y.IDSW,change(x.IDSW,y.IDSW,true),x.FM+' → '+y.FM,fmt(x.id_rate)+' → '+fmt(y.id_rate),x.FN+' → '+y.FN])
+ });
+ $('summary').innerHTML='<div class="cards">'+card('身份一致性 · IDF1',a.IDF1,b.IDF1,true)+card('换号次数 · IDSW',a.IDSW,b.IDSW,false,true)+card('轨迹中断 · FM',a.FM,b.FM,false,true)+card('跟踪召回率',a.recall,b.recall,true)+'</div>'+
+ '<div class="double"><div class="panel"><div class="flex head"><h2>全程同号且无漏跟</h2><div class="tabs">'+[1,3,5,10].map(s=>'<button aria-pressed="'+(duration===s)+'" data-sec="'+s+'">'+s+' 秒</button>').join('')+'</div></div>'+
+ line('B7',u.clean,u.windows)+line('B8',v.clean,v.windows,'b8')+'<div class="sep"></div><p class="small">同一人连续出现 '+duration*10+' 帧，逐帧检查编号和匹配。B8 成功的 '+v.clean+' 段中，'+v.clean_measured+' 段没有补帧，'+(v.clean-v.clean_measured)+' 段包含补帧。完全漏掉的窗口为 '+u.missed+' → '+v.missed+' 段。</p></div>'+
+ '<div class="panel"><h2 class="head">换号减少时，漏跟是否增加？</h2><div class="scroller">'+table(['跟踪器','换号率¹','漏跟人帧','误报人帧','MOTA'],[a,b].map(r=>row([r.method,fmt(r.id_rate),n(r.FN),n(r.FP),pct(r.MOTA)],r.method==='B8'?'highlight':'')))+'</div><p class="caption gap">¹ 每 1,000 次成功匹配中的换号数。统计共覆盖 '+n(a.GT)+' 个标注行人帧。</p></div></div>'+
+ '<div class="panel block"><div class="flex head"><h2>各机位的变化</h2><span class="caption">B7 → B8 &nbsp; · &nbsp; 12 / 15 走廊 &nbsp; · &nbsp; 23 / 24 广场</span></div><div class="scroller">'+table(['机位','原 IDF1','新 IDF1','换号','增减','中断','每千次匹配换号','漏跟人帧'],cams)+'</div></div>';
+ q('[data-sec]').forEach(el=>el.onclick=()=>{duration=Number(el.dataset.sec);show()});
+ const rr=d.cross.filter(r=>r.split===split),t=[];
+ for(const place of ['corridor','plaza'])for(const v of ['B7','B8']){
+   const rows=rr.filter(r=>r.scene===place&&r.tracker===v);
+   const [a,b,c]=['appearance','B7_time','B8_route'].map(k=>rows.find(r=>r.method===k));
+   t.push(row([sceneLabel(place),versionLabel(v),a.shared,a.queries,a.gallery_ab+' / '+a.gallery_ba,pct(a.rank1),pct(b.rank1),'<b>'+pct(c.rank1)+'</b>',pct(c.rank5),pct(c.reid_map)],v==='B8'?'highlight':''))
+ }
+ $('cross').innerHTML=table(['场景','轨迹库','身份数','查询数','候选库 A/B¹','纯外观 R1','B7 时间 R1','B8 排序 R1','B8 R5','B8 mAP'],t)+'<p class="caption gap">¹ 分别为正向和反向查询的候选库大小。R1 表示首选命中，R5 表示前五名含正确候选。无共同身份时显示 —。</p>';
+ const ag=d.links.find(r=>r.split===split&&r.tracker==='B8'&&r.scene==='plaza'&&r.scope==='auto');
+ $('warning').textContent='检索命中率不能当作自动合并准确率。走廊仅推荐候选。该时段广场有 '+ag.pairs+' 对达到合并门槛，其中 '+ag.comparable+' 对可与现有标签比对，'+ag.same_label+' 对标签一致。跨镜身份标签存在疑点，预测仍需人工核验。';
+}
+$('split').onchange=show;
+const labels={same:'同一人',different:'不同人',unsure:'无法判断'};
+const code='campus-b8-review-'+d.token;let notes={},selected=0,canSave=true;
+try{const value=JSON.parse(localStorage.getItem(code)||'{}');if(value&&typeof value==='object')notes=value}catch(err){canSave=false}
+const current=()=>d.lookup[$('place').value][$('version').value], dir=()=>+$('dir').value;
+const name=k=>k.replace('cam_','').replace(':T',' · T');
+const ids=(a,b)=>dir()===0?[a,b]:[b,a];
+const noteKey=(a,b)=>[$('place').value,$('version').value,...ids(a,b)].join('|');
+const choice=(a,b)=>notes[noteKey(a,b)]||'';
+function progress(){ $('progress').textContent='已记 '+Object.keys(notes).length+' 对'; }
+function updatePlace(){
+ let p=$('place').value,side=p==='plaza'?[23,24]:[12,15];
+ $('dir').innerHTML=side.map((c,i)=>'<option value="'+i+'">'+c+' → '+side[1-i]+'</option>').join('');
+ $('filter').value='all';populate()
+}
+function populate(focus){
+ const r=current(), k=dir()===0?'a':'b',f=$('filter'),v=$('version').value;
+ let ok=v==='B8'&&r.mutual.some(x=>x.accept);
+ f.options[2].disabled=!ok;if(!ok&&f.value==='auto')f.value='all';
+ const accepted=r.mutual.filter(x=>x.accept&&v==='B8').map(x=>x[k]);
+ const mutual=r.mutual.map(x=>x[k]);
+ let list=Object.keys(r.tracks).filter(x=>x.startsWith('cam_'+r.cams[dir()]+':')&&r.top5[x]?.length);
+ if(f.value==='mutual')list=list.filter(x=>mutual.includes(x));
+ if(f.value==='auto')list=list.filter(x=>accepted.includes(x));
+ const order=x=>accepted.includes(x)?0:mutual.includes(x)?1:2;
+ list.sort((a,b)=>order(a)-order(b)||r.tracks[a].start-r.tracks[b].start);
+ $('query').innerHTML=list.map(x=>'<option value="'+x+'">'+name(x)+(accepted.includes(x)?' · 模型预测':mutual.includes(x)?' · 互选':'')+'</option>').join('');
+ if(list.includes(focus))$('query').value=focus;
+ selected=0;view();
+}
+function brief(k,label){
+ const t=current().tracks[k],v=$('version').value,p=$('place').value;
+ const src=server+'?run=scout_'+p+'_'+v.toLowerCase()+'&frame='+t.photos[0][0]+(t.anon?'&follow='+encodeURIComponent(t.anon):'')+'#sync';
+ return '<div class="profile"><div class="flex"><h3>'+label+' '+name(k)+'</h3><a class="small" href="'+src+'" target="_blank" rel="noopener">'+(t.anon?'跟随回放':'回放')+' ↗</a></div>'+
+ '<div class="strip">'+t.photos.map(([f,uri])=>'<figure><img alt="'+name(k)+' 在 '+sec(f)+' 的脱敏图像" src="'+uri+'"><figcaption>'+sec(f)+'</figcaption></figure>').join('')+'</div>'+
+ '<div class="timeline"><i style="left:'+t.start/12+'%;width:'+(t.end+1-t.start)/12+'%"></i></div><div class="caption">'+sec(t.start)+' – '+sec(t.end)+' · '+t.count+' 帧</div></div>';
+}
+function view(){
+ const r=current(),a=$('query').value,v=$('version').value,p=$('place').value;
+ const t=r.top5[a],left=$('pairview'),rank=$('rank');
+ if(!t?.length){left.textContent='没有满足条件的候选。';rank.textContent='切换查询范围以查看其他轨迹。';return}
+ const b=t[selected].key,z=t[selected], [ka,kb]=ids(a,b);
+ const mutual=r.mutual.find(c=>c.a===ka&&c.b===kb);
+ const pred=mutual&&mutual.accept&&v==='B8';
+ const badge=pred?'模型预测合并 · 待核验':mutual?'双向首选 · 待核验':'候选 · 未合并';
+ const diff=p==='plaza'?z.support+' 帧':sec(Math.max(r.tracks[a].start-r.tracks[b].end,r.tracks[b].start-r.tracks[a].end));
+ const pairLink=pred&&r.tracks[a].anon?'<a id="pair-link" class="small" target="_blank" rel="noopener" href="'+server+'?run=scout_'+p+'_b8&pair='+encodeURIComponent(r.tracks[a].anon)+'#sync">双镜配对回看 ↗</a>':'';
+ left.innerHTML='<div class="flex head"><h2>并排查看</h2>'+pairLink+'<span class="tag check">'+badge+'</span></div><div class="compare">'+brief(a,'查询')+brief(b,'候选')+'</div>'+
+ '<div class="metrics gap"><div><span>外观余弦</span><b>'+fmt(z.appearance,3)+'</b></div><div><span>'+(p==='plaza'?'空间一致性':'通行匹配度')+'</span><b>'+fmt(z.spatial,3)+'</b></div><div><span>'+(p==='plaza'?'同步帧数':'间隔 / 负为重叠')+'</span><b>'+diff+'</b></div></div>'+
+ '<div class="flex gap"><h3>人工判断</h3><button id="alt" class="small" '+(!r.tracks[a].other?'disabled':'')+'>'+(v==='B8'?'用 B7 轨迹补查':'转到 B8 轨迹')+'</button></div>'+
+ '<div class="opts gap">'+Object.entries(labels).map(([k,m])=>'<button class="'+(k==='different'?'danger':'')+'" data-note="'+k+'" aria-pressed="'+(choice(a,b)===k)+'">'+m+'</button>').join('')+'<button id="undo">清除此对</button></div>'+
+ '<div class="results" id="notice" role="status">'+(labels[choice(a,b)]?'本对已记录为 '+labels[choice(a,b)]:'未标注。证据不足时请选“无法判断”。')+'</div>';
+ rank.innerHTML='<div class="flex head"><h2>候选前五名</h2><span class="caption">B8 排序</span></div>'+t.map((x,i)=>{
+ const u=r.tracks[x.key],vote=labels[choice(a,x.key)]||'';
+ return '<button class="candidate" data-rank="'+i+'" aria-pressed="'+(i===selected)+'"><span class="idx">0'+(i+1)+'</span><img alt="" src="'+u.photos[Math.floor(u.photos.length/2)][1]+'"><span><b>'+name(x.key)+'</b><br><small>外观 '+fmt(x.appearance,2)+' · 空间 '+fmt(x.spatial,2)+'</small></span><em>'+vote+'</em></button>'
+ }).join('')+'<p class="caption gap">候选按联合得分排序。外观与空间分数均不能解释成同一人的概率。灰色遮挡用于保护头部。点击任意候选即可比较。</p>';
+ $('disclaimer').textContent=(p==='plaza'?'广场两台相机存在重叠视野。只有同时满足双向首选、得分差、外观和同步脚点门槛的 B8 轨迹才会预测合并。':'走廊存在盲区，通行时间和方向只用于排序，系统不自动合并。')+' 补查按同一相机中同时出现的框重叠寻找相邻版本轨迹，仍需确认。'+(canSave?'复核记录仅保存在当前浏览器，请导出 CSV 留档。':'浏览器未提供本地存储，请在关闭前导出 CSV。')+(location.protocol==='file:'?' 回放需先启动同目录中的“启动校园视迹.cmd”。':'');
+ q('[data-rank]').forEach(el=>el.onclick=()=>{selected=Number(el.dataset.rank);view()});
+ q('[data-note]').forEach(el=>el.onclick=()=>decide(a,b,el.dataset.note));
+ $('undo').onclick=()=>decide(a,b,'');
+ $('alt').onclick=()=>{const target=r.tracks[a].other;if(!target)return;$('version').value=v==='B8'?'B7':'B8';$('filter').value='all';populate(target);$('notice').textContent='已跳转到另一版本中时间和位置接近的轨迹，请再次核对。'};
+ progress()
+}
+function decide(a,b,v){
+ const key=noteKey(a,b);
+ if(v==='same'){
+   const [scene,version,first,second]=key.split('|');
+   const conflict=Object.entries(notes).some(([k,x])=>{const [s,t,i,j]=k.split('|');return x==='same'&&s===scene&&t===version&&k!==key&&(i===first||j===second)});
+   if(conflict){$('notice').textContent='该轨迹已有另一条同人记录。请先核对此前的判断，避免一对多误并。';return}
+ }
+ if(v)notes[key]=v;else delete notes[key];
+ try{localStorage.setItem(code,JSON.stringify(notes))}catch(err){canSave=false}
+ view();if(!v)$('notice').textContent='已清除本对判断。'
+}
+function shift(num){let el=$('query');if(!el.options.length)return;el.selectedIndex=(el.selectedIndex+num+el.options.length)%el.options.length;selected=0;view()}
+$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
+$('query').onchange=()=>{selected=0;view()};
+$('place').onchange=updatePlace;
+for(const k of ['version','dir','filter'])$(k).onchange=()=>populate();
+$('export').onclick=()=>{
+ const data=['run_token,scene,tracker,camera_a_track,camera_b_track,decision'];
+ for(const [key,value] of Object.entries(notes).sort()){
+  if(!/^(plaza|corridor)\|B[78]\|cam_\d+:T\d+\|cam_\d+:T\d+$/.test(key)||!['same','different','unsure'].includes(value))continue;
+  data.push([d.token,...key.split('|'),value].join(','));
+ }
+ const url=URL.createObjectURL(new Blob(['\ufeff'+data.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8;'})),a=document.createElement('a');
+ a.href=url;a.download='B8_review_'+d.token+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
+};
+show();tabs(location.hash==='#review'?'review':'results');
+</script></body></html>

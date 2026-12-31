@@ -1,0 +1,44 @@
+dataset:
+  name: SCOUT_seq2_corridor_cam12_15
+  root: ${PROJECT_ROOT}/Datasets/SCOUT/scout
+  sequence: sequence_2
+  split: test
+  fps: 10
+  resolution: [1920, 1080]
+
+cameras:
+  - id: cam_12
+    label: "SCOUT Seq2 Cam12 (主走廊近景)"
+    frames_dir: ${PROJECT_ROOT}/Datasets/SCOUT/scout/images/sequence_2/cam_12
+    calibration_yaml: ${PROJECT_ROOT}/Datasets/SCOUT/scout/calibrations/cam_12.json
+    fps: 10
+    start_frame: 7200
+    end_frame: 8399
+    start_time_sec: 0.0
+    rois:
+      - name: corridor_main
+        polygon: [[60, 180], [1860, 180], [1860, 1060], [60, 1060]]
+      - name: corridor_center
+        polygon: [[480, 260], [1440, 260], [1440, 1020], [480, 1020]]
+
+  - id: cam_15
+    label: "SCOUT Seq2 Cam15 (相邻通道)"
+    frames_dir: ${PROJECT_ROOT}/Datasets/SCOUT/scout/images/sequence_2/cam_15
+    calibration_yaml: ${PROJECT_ROOT}/Datasets/SCOUT/scout/calibrations/cam_15.json
+    fps: 10
+    start_frame: 7200
+    end_frame: 8399
+    start_time_sec: 0.0
+    rois:
+      - name: corridor_main
+        polygon: [[60, 180], [1860, 180], [1860, 1060], [60, 1060]]
+      - name: corridor_center
+        polygon: [[480, 260], [1440, 260], [1440, 1020], [480, 1020]]
+
+topology:
+  - from: cam_12
+    to: cam_15
+    overlap: false
+    t_min_sec: -2.0
+    t_max_sec: 15.0
+    bidirectional: true

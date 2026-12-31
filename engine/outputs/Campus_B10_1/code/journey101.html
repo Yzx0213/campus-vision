@@ -1,0 +1,120 @@
+// Embedded in the offline viewer. Recompute connected components from the current decisions only.
+// A global track is a confirmed component with no same-view collision or contradicting vote.
+const groupByTrack=new Map();
+let journeyState=null,journeys=[];
+function assembleJourneys(votes,tracks,rate){
+ const edges=new Map(),visited=new Set(),output=[];
+ const add=(a,b)=>{if(!edges.has(a))edges.set(a,new Set());edges.get(a).add(b)};
+ for(const [key,value] of votes)if(value==='same'){
+  const [a,b]=key.split(',');add(a,b);add(b,a);
+ }
+ for(const seed of [...edges.keys()].sort()){
+  if(visited.has(seed))continue;
+  const todo=[seed],ids=[],pairs=new Set(),seen=[new Set(),new Set()],tips=new Set(),points=[];
+  while(todo.length){
+   const id=todo.pop();if(visited.has(id))continue;
+   visited.add(id);ids.push(id);
+   for(const target of edges.get(id)){
+    pairs.add([id,target].sort().join(','));
+    if(!visited.has(target))todo.push(target);
+   }
+  }
+  ids.sort();
+  const members=new Set(ids);
+  for(const [key,value] of votes){
+   if(value==='same')continue;
+   const [a,b]=key.split(',');
+   if(members.has(a)&&members.has(b))tips.add('组内有不同判断或证据不足');
+  }
+  for(const id of ids){
+   const track=tracks.get(id),side=track.side;
+   let measured=0;
+   for(const sample of track.points){
+    if(sample[5])continue;
+    const pos=Math.round(sample[0]*rate);
+    if(seen[side].has(pos))tips.add('同一机位同时出现了不同轨迹');
+    seen[side].add(pos);points.push([pos,id,sample]);measured++;
+   }
+   if(!measured)tips.add('存在没有实测点的轨迹');
+  }
+  points.sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1]));
+  const unique=new Set([...seen[0],...seen[1]]).size;
+  output.push({label:'G-'+seed,ids,pairs:[...pairs].sort(),points,unique,overlap:points.length-unique,tips:[...tips]});
+ }
+ return output;
+}
+function jumpToPair(key,id){
+ const [a,b]=key.split(',');
+ const data=p.find(r=>(r.query===a&&r.candidates.split(' ').includes(b))||(r.query===b&&r.candidates.split(' ').includes(a)));
+ if(!data)return;
+ toggle(false);
+ if(filter!=='all')document.querySelector('button[data-f="all"]').click();
+ select(data);el('alternate').value=data.query===a?b:a;compare(false);
+ const first=byId.get(id).points.find(v=>!v[5]);
+ if(first)sl.value=first[0];draw();
+ el('view0').closest('.board').scrollIntoView({block:'start'});
+}
+function refreshJourneys(){
+ const sig=JSON.stringify([...decisions]);
+ if(sig===journeyState)return;
+ const had=journeys.length;
+ journeyState=sig;journeys=assembleJourneys(decisions,byId,m.sample_rate);groupByTrack.clear();
+ const list=el('journeyList');list.replaceChildren();
+ let accepted=0;
+ const add=(parent,tag,text,cl)=>{
+   const n=document.createElement(tag);
+   if(cl)n.className=cl;if(text)n.textContent=text;
+   parent.append(n);return n;
+ };
+ const duration=n=>(n/m.sample_rate).toFixed(1)+' 秒';
+ for(const group of journeys){
+  const card=add(list,'div',null,'member'+(group.tips.length?' conflict':''));
+  if(group.tips.length){
+   add(card,'b','暂不合并');add(card,'small',group.tips.join('，')+'。请逐对核对。');
+   const box=add(card,'div',null,'tools');
+   for(const pair of group.pairs){
+    const btn=add(box,'button',pair.replace(',',' / '));btn.onclick=()=>jumpToPair(pair,pair.split(',')[0]);
+   }
+   continue;
+  }
+  accepted++;
+  add(card,'b',group.label+'　·　'+group.ids.length+' 段');
+  add(card,'small','去重可见 '+duration(group.unique)+'　两镜同时可见 '+duration(group.overlap));
+  for(const id of group.ids){
+    const track=byId.get(id);groupByTrack.set(id,group.label);
+    const row=add(card,'div',null,'lane');row.dataset.side=track.side;
+    const btn=add(row,'button',id);
+    btn.onclick=()=>jumpToPair(group.pairs.find(k=>k.split(',').includes(id)),id);
+    const bar=add(row,'strong');
+    const times=track.points.filter(x=>!x[5]).map(a=>Math.round(a[0]*m.sample_rate));
+    const end=m.frames||Math.round(m.sample_rate*m.seconds);
+    for(let i=0;i<times.length;i++){
+     const start=times[i];
+     while(i+1<times.length&&times[i+1]===times[i]+1)i++;
+     const segment=add(bar,'i');
+     segment.style.left=start/end*100+'%';segment.style.width=(times[i]-start+1)/end*100+'%';
+     segment.title=(start/m.sample_rate).toFixed(1)+'–'+((times[i]+1)/m.sample_rate).toFixed(1)+' 秒';
+    }
+    add(row,'small',duration(times.length));
+  }
+ }
+ el('journeyCount').textContent='跨镜轨迹　'+accepted+' 组'+(journeys.length>accepted?'　待核对 '+(journeys.length-accepted)+' 组':'');
+ el('exportJourney').disabled=!accepted;
+ if(had||journeys.length)draw();
+}
+el('exportJourney').onclick=()=>{
+ const valid=journeys.filter(g=>!g.tips.length);
+ if(!valid.length)return;
+ const lines=['sample_id,anonymous_group,camera,local_track,time_seconds,foot_x_normalized,foot_y_normalized'];
+ for(const group of valid){
+  for(const [frame,id,v] of group.points){
+   if(!/^[AB][0-9]+$/.test(id))throw Error('Invalid local id');
+   lines.push([packet,group.label,id[0],id,v[0],v[1],v[2]].join(','));
+  }
+ }
+ const anchor=document.createElement('a');
+ anchor.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+ anchor.download='journey_'+packet.slice(0,10)+'.csv';document.body.append(anchor);anchor.click();anchor.remove();
+ setTimeout(()=>URL.revokeObjectURL(anchor.href),2000);
+ el('actionStatus').textContent='已导出 '+valid.length+' 组无冲突的跨镜轨迹。表内位置为各自画面的归一化脚点，只含实测点。';
+};

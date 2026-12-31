@@ -1,0 +1,149 @@
+paths:
+  project_root: ${PROJECT_ROOT}
+  datasets_dir: ${PROJECT_ROOT}/Datasets
+  weights_dir: ${PROJECT_ROOT}/weights
+  outputs_dir: ${PROJECT_ROOT}/outputs
+  experiments_dir: ${PROJECT_ROOT}/experiments
+  cache_dir: ${PROJECT_ROOT}/.cache
+data:
+  use_real_timestamps: true
+detector:
+  model: yolov8m.pt
+  weights_path: ${PROJECT_ROOT}/weights/yolov8m.pt
+  conf: 0.05
+  iou: 0.5
+  classes:
+  - 0
+  imgsz: 960
+  device: cuda:0
+  box_calibration:
+    cam_12:
+    - - -0.134295169
+      - -0.022829956
+      - 0.831619643
+      - 0.277429363
+    - - 0.541677507
+      - -0.022299198
+      - -0.315938855
+      - -0.00793603
+    - - -0.101418374
+      - -0.075184619
+      - 0.628488044
+      - 0.28473961
+    - - -0.05419892
+      - 0.02977914
+      - -0.520743586
+      - -0.034376038
+    - - -0.020227278
+      - 0.026196722
+      - -0.304494219
+      - -0.051594428
+    cam_15:
+    - - 0.015831898
+      - -0.01595329
+      - 0.479260111
+      - 0.235045129
+    - - 0.120591065
+      - 0.038196136
+      - -0.015941405
+      - -0.068389877
+    - - -0.007495504
+      - -0.217239891
+      - 0.460247831
+      - 0.715455292
+    - - 0.14707148
+      - -0.002121002
+      - -0.752225466
+      - -0.030512152
+    - - 0.058601354
+      - 0.102053441
+      - -0.265199332
+      - -0.277665768
+    cam_23:
+    - - 0.016838657
+      - 0.041980593
+      - 0.463318159
+      - 0.168300229
+    - - 0.298840364
+      - 0.091883381
+      - 0.042229948
+      - -0.071625911
+    - - -0.512444057
+      - -0.080298967
+      - 0.205279403
+      - 0.336602744
+    - - -0.136247752
+      - -0.009385004
+      - -0.544902052
+      - 0.036835924
+    - - 0.224871965
+      - 0.121019549
+      - -0.088522
+      - -0.189614286
+    cam_24:
+    - - 0.057021171
+      - 0.051695448
+      - 0.382884161
+      - 0.127643484
+    - - 0.16820666
+      - 0.00923209
+      - 0.049133097
+      - 0.000698077
+    - - -0.355559554
+      - -0.259289601
+      - -0.064531166
+      - 0.357098597
+    - - 0.337874362
+      - 0.047605885
+      - -0.188097307
+      - -0.004132601
+    - - 0.027356924
+      - 0.107089311
+      - -0.149861203
+      - -0.077884394
+tracker:
+  method: bytetrack
+  track_high_thresh: 0.35
+  track_low_thresh: 0.1
+  new_track_thresh: 0.45
+  track_buffer: 30
+  match_thresh: 0.8
+  fuse_score: true
+  min_track_frames: 3
+reid:
+  arch: osnet_x1_0
+  weights: osnet_x1_0_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter.pth
+  weights_path: ${PROJECT_ROOT}/weights/osnet_x1_0_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter.pth
+  input_size:
+  - 256
+  - 128
+  batch_size: 64
+  device: cuda:0
+  normalize: true
+  pooling: quality_weighted
+  flip_tta: false
+association:
+  similarity_metric: cosine
+  similarity_threshold: 0.65
+  default_time_window_sec:
+  - 0.0
+  - 60.0
+  use_topology: true
+  use_hungarian: true
+  assignment_mode: pre_gated_dummy
+  temporal_prior_weight: 0.0
+  enable_same_cam_stitching: true
+  stitch_max_gap_sec: 5.0
+  stitch_min_sim: 0.7
+  stitch_max_speed_px_per_sec: 450.0
+  transitive_consistency_check: true
+  overlap_min_sec: 0.0
+  overlap_sync_tolerance_sec: 0.5
+privacy:
+  anonymous_prefix: Anon-
+  blur_head: true
+  blur_kernel_size: 25
+  retain_raw_crops: false
+web:
+  host: 127.0.0.1
+  port: 8000

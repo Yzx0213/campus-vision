@@ -1,0 +1,49 @@
+dataset:
+  name: synthetic_campus_demo
+  root: ${PROJECT_ROOT}/data/synthetic_demo
+  fps: 10
+  resolution:
+  - 1280
+  - 720
+cameras:
+- id: cam_01
+  label: Camera 01 (Demo Plaza)
+  video_path: ${PROJECT_ROOT}/data/synthetic_demo/cam_01.mp4
+  frames_dir: null
+  fps: 10
+  start_time_sec: 0.0
+  rois:
+  - name: plaza_zone
+    polygon:
+    - - 80
+      - 180
+    - - 1200
+      - 180
+    - - 1200
+      - 710
+    - - 80
+      - 710
+- id: cam_02
+  label: Camera 02 (Demo Walkway)
+  video_path: ${PROJECT_ROOT}/data/synthetic_demo/cam_02.mp4
+  frames_dir: null
+  fps: 10
+  start_time_sec: 0.0
+  rois:
+  - name: walkway_zone
+    polygon:
+    - - 80
+      - 180
+    - - 1200
+      - 180
+    - - 1200
+      - 710
+    - - 80
+      - 710
+topology:
+- from: cam_01
+  to: cam_02
+  overlap: false
+  t_min_sec: 0.5
+  t_max_sec: 5.0
+  bidirectional: false

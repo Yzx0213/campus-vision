@@ -1,0 +1,113 @@
+paths:
+  project_root: ${PROJECT_ROOT}
+  datasets_dir: ${PROJECT_ROOT}/Datasets
+  weights_dir: ${PROJECT_ROOT}/weights
+  outputs_dir: ${PROJECT_ROOT}/outputs
+  experiments_dir: ${PROJECT_ROOT}/experiments
+  cache_dir: ${PROJECT_ROOT}/.cache
+data:
+  use_real_timestamps: true
+detector:
+  model: campus_b7m.pt
+  weights_path: ${PROJECT_ROOT}/weights/campus_b7m.pt
+  conf: 0.05
+  iou: 0.65
+  classes:
+  - 0
+  imgsz: 960
+  device: cuda:0
+tracker:
+  method: bytetrack
+  track_high_thresh: 0.42
+  track_low_thresh: 0.08
+  new_track_thresh: 0.52
+  track_buffer: 30
+  match_thresh: 0.82
+  fuse_score: true
+  min_track_frames: 3
+reid:
+  arch: osnet_x1_0
+  weights: osnet_x1_0_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter.pth
+  weights_path: ${PROJECT_ROOT}/weights/osnet_x1_0_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter.pth
+  input_size:
+  - 256
+  - 128
+  batch_size: 64
+  device: cuda:0
+  normalize: true
+  pooling: quality_weighted
+  flip_tta: false
+  max_crops_per_tracklet: 16
+association:
+  similarity_metric: cosine
+  similarity_threshold: 0.65
+  default_time_window_sec:
+  - 0.0
+  - 60.0
+  use_topology: true
+  use_hungarian: true
+  assignment_mode: pre_gated_dummy
+  temporal_prior_weight: 0.1
+  enable_same_cam_stitching: true
+  stitch_max_gap_sec: 5.0
+  stitch_min_sim: 0.7
+  stitch_max_speed_px_per_sec: 450.0
+  transitive_consistency_check: true
+  overlap_min_sec: 0.0
+  overlap_sync_tolerance_sec: 0.5
+  temporal_priors:
+    cam_23->cam_24:
+      mu: 0.0
+      sigma: 2.0
+      n: 36
+      prior_fallback: false
+    cam_24->cam_23:
+      mu: 0.0
+      sigma: 2.0
+      n: 36
+      prior_fallback: false
+privacy:
+  anonymous_prefix: Anon-
+  blur_head: true
+  blur_kernel_size: 25
+  retain_raw_crops: false
+web:
+  host: 127.0.0.1
+  port: 8000
+geometry:
+  enabled: true
+  cameras:
+  - cam_23
+  - cam_24
+  plane_params_json: ${PROJECT_ROOT}/experiments/geo_stage0/val_plaza/val_geometry_params.json
+  params:
+    mode: soft_full
+    sync_max_dt_sec: 0.15
+    dup_ts_eps_sec: 0.0001
+    max_interp_span_sec: 0.35
+    max_interp_foot_speed_px_per_sec: 600.0
+    min_support_frames: 3
+    full_support_frames: 8
+    beta_slp: 0.5
+    lambda_g: 0.35
+    hard_contradiction_frac: 0.75
+    single_modality_hard_scale: 1.25
+    trunc_relax_factor: 1.5
+    trunc_ratio_relax_thresh: 0.5
+    far_jv_thresh_m_per_px: 0.04
+    v_ped_mps: 1.4
+    min_r_unc: 0.35
+    img_wh:
+    - 1920
+    - 1080
+    border_trunc_pad_px: 5.0
+    max_range_m: 500.0
+    min_ray_sin_angle: 0.001
+    use_distortion: true
+    sigma_slp_fixed: 1.0579
+    sigma_ray_fixed: 0.3421
+    tau_slp_hard: 3.1737
+    tau_ray_hard: 1.0263
+    sigma_px_v: 5.9669
+    sigma_trunc_m: 0.1833
+    sigma_floor_m: 0.15

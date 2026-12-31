@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src 'none'">
+<title>校园视迹　新机位与训练对照</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding:100px}body{margin:0;background:#f4f5f1;color:#172e35;font:15px/1.72 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}a{color:#08695e;text-underline-offset:4px}header,.wrap,nav>div{max-width:1260px;padding:0 48px;margin:auto}header,nav>div,.flex,.row,.brand{display:flex;align-items:center}header,.row,nav>div{justify-content:space-between;gap:14px}header{height:78px;font-size:14px;font-weight:600}.brand{gap:10px}.brand svg{width:33px}.brand b{letter-spacing:.08em}.small,small{font-size:13px;color:#576970}.number,.label{font-family:"Consolas",monospace}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.33;letter-spacing:-.025em}h1{font-size:clamp(29px,3.1vw,43px)}h2{font-size:clamp(23px,2.5vw,31px)}h3{font-size:19px;margin-bottom:9px}p{color:#40585e}p+p{margin-top:10px}.label{font-weight:bold;letter-spacing:.13em;font-size:13px;color:#0f776b}.lead{display:grid;grid-template-columns:1.12fr 1fr;gap:40px;align-items:center;padding:43px 44px;background:#112f37;color:white;border-radius:17px;margin:8px 0 24px}.lead p{color:#c7dadc;max-width:51ch}.lead h1{margin:10px 0 16px}.lead .label{color:#7ad6c2}.metricRow{border-left:1px solid #476269;padding:3px 0 3px 38px;display:grid;grid-template-columns:1fr 1fr;gap:24px}.metricRow b,.value{display:block;font-weight:650;font-size:clamp(27px,3vw,40px);line-height:1.28;letter-spacing:-.04em}.metricRow b{color:#98ead5}.metricRow small{color:#c5dada;display:block}.metricRow strong{font-size:15px;font-weight:500}.metricRow .negative{color:#ffd196}nav{position:sticky;top:0;z-index:10;background:#f4f5f1f5;border-bottom:1px solid #d8e1dd;backdrop-filter:blur(8px)}nav>div{min-height:68px;gap:16px}.flex{gap:14px;flex-wrap:wrap}.anchors{gap:19px}.anchors a{color:#203f46;text-decoration:none;font-weight:600;font-size:14px}.anchors a:hover{text-decoration:underline;color:#006e61}select,button{font:inherit;font-size:14px;color:#163f46;border:1px solid #c4d2cf;padding:8px 12px;border-radius:7px;background:white;cursor:pointer;max-width:100%}button[aria-pressed=true]{background:#09665a;color:#fff;border-color:#09665a}.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.topic{margin:43px 0 15px;display:flex;align-items:flex-end;justify-content:space-between;gap:15px;flex-wrap:wrap}.topic h2{margin:2px 0 3px}.topic p{max-width:75ch}.surface{background:white;border:1px solid #dce4e1;border-radius:14px;padding:24px 28px;min-width:0}.two{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}.equal{grid-template-columns:1fr 1fr}.stack{display:grid;gap:18px;min-width:0}.read{padding:18px 21px;border-radius:11px;background:#e0eee9;color:#204f49}.read strong{color:#07594f}.warn{background:#fcf0db;color:#744d23}.warn strong{color:#845019}.table{max-width:100%;overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}th,td{text-align:right;padding:10px 11px;border-bottom:1px solid #e4eae7}th{color:#597074;font-size:13px;border-top:1px solid #d9e1df;background:#f5f8f6}th:first-child,td:first-child{text-align:left}tr.highlight td{background:#e6f4ef;color:#005d51;font-weight:600}tr:last-child td{border-bottom-width:0}.barline{display:grid;grid-template-columns:135px 1fr 134px;gap:10px;align-items:center;padding:13px 0}.barline .bar{background:#edf1ef;border-radius:4px;height:18px;overflow:hidden}.barline i{display:block;background:#147f71;height:100%;border-radius:4px}.barline b{text-align:right;font-size:16px}.barline em{font-size:12px;font-style:normal;font-weight:400;color:#5f7477;margin-left:7px}.mini{margin-top:11px;font-size:13px;color:#50666b}.kpis{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:12px 0 20px}.kpis .value{color:#0a7667;font-size:30px}.kpis div{font-size:14px}.profit{color:#087363}.loss{color:#a05b21}.quiet{color:#56676b}.flat{padding:16px 0;border-top:1px solid #dbe3df}.flat:first-of-type{border-top:0;padding-top:5px}.flat b{font-weight:650}summary{cursor:pointer;font-weight:600;color:#215751}details[open] summary{margin-bottom:14px}.wide{margin-top:18px}.check{padding:12px 0;border-bottom:1px solid #dce1de;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}.check b{color:#087969}.check:last-child{border:0}.left td:not(:first-child),.left th:not(:first-child){text-align:left}.left td{white-space:normal;min-width:110px;vertical-align:top}.left td:first-child{width:24%;font-weight:600}.pill{font-size:13px;color:#0e7868}.foot{padding:35px 0 60px;font-size:13px}.foot a{margin-right:20px}#trial{background:#f7d9aa;color:#794518;padding:8px;text-align:center}.basis{margin-top:14px;color:#697878;font-size:13px}.noscroll{overflow:visible}
+@media (max-width:1010px){header,.wrap,nav>div{padding-left:24px;padding-right:24px}.lead{padding:30px;gap:30px}.metricRow{padding-left:22px}.anchors{display:none}.two{grid-template-columns:1fr}.barline{grid-template-columns:146px 1fr 132px}}
+@media(max-width:720px){header,.wrap,nav>div{padding-left:15px;padding-right:15px}header{height:65px}header small{font-size:11px}.lead{grid-template-columns:1fr;padding:24px 21px;gap:21px}.metricRow{padding:20px 0 0;border-left:0;border-top:1px solid #45636b;gap:16px}.label{font-size:12px}.metricRow strong{font-size:14px}nav>div{min-height:65px;padding-top:9px;padding-bottom:9px}.filters{display:grid;width:100%;grid-template-columns:1.1fr 1fr;gap:6px}.filters select{width:100%;font-size:13px;padding:8px}.filters select:last-child{grid-column:1/-1}.surface{padding:18px 15px;border-radius:11px}.topic{margin-top:28px}.barline{grid-template-columns:1fr auto;gap:4px;padding:9px 0}.barline .bar{grid-row:2;grid-column:1/-1;height:12px}.barline b{font-size:14px}th,td{padding:9px}.flex{gap:8px}html{scroll-padding:120px}.kpis .value{font-size:25px}body{font-size:14px}}
+@media print{body{background:white}nav{position:static}.two{grid-template-columns:1fr 1fr}.surface{break-inside:avoid;padding:14px}.lead{print-color-adjust:exact}.table{overflow:visible}th,td{white-space:normal;font-size:10px;padding:5px}.barline{display:flex;justify-content:space-between}.anchors{display:none}.wrap,header,nav>div{padding:0}.topic{break-after:avoid}.foot{padding:12px}}
+
+header a,.foot a{color:#116b60;text-underline-offset:4px} .feature{font-size:16px;max-width:850px}small a{font-size:14px} .jumps{font-weight:600;display:flex;gap:24px}h3:not(:first-child){margin-top:28px} .twolines{max-width:760px}.lead p{max-width:460px}select{max-width:100%}.wide>p{max-width:900px} .foot{overflow-wrap:anywhere}.lead strong{line-height:1.4} .gain{color:#27d8ad}
+</style></head><body>
+<header><div class="brand"><svg viewBox="0 0 38 38" fill="none" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="11" fill="#0a6e61"/><path d="M10 25Q10 12 19 19T28 12" stroke="#a8edd8" stroke-width="2.4"/><circle cx="10" cy="25" r="3.2" fill="white"/><circle cx="28" cy="12" r="3.2" fill="#ffbf74"/></svg><b>校园视迹</b></div><div class="jumps"><a href="index.html">项目入口</a><a href="00_跨镜检索与步态实测.html">主实验</a></div></header>
+<div class="wrap"><div class="lead"><div><div class="label">CAMERA TRANSFER</div><h1>新机位与训练对照</h1><p id="lead"></p></div><div id="head" class="metricRow"></div></div></div>
+<nav><div><div class="flex anchors"><a href="#modes">接入条件</a><a href="#pairs">分机位</a><a href="#gait">小样本训练</a><a href="#tracking">跟踪</a></div><div class="filters">
+<select aria-label="测试集" id="part"><option value="main">主测试　24,000 帧</option><option value="extension">补充测试　36,000 帧</option></select>
+<select aria-label="机位" id="scene"></select>
+<select aria-label="评测标签门槛" id="cut"><option value="0.3">标准口径　30% 支持</option><option value="0.5">严格口径　50% 支持</option></select></div></div></nav>
+<main class="wrap">
+<section id="modes"><div class="topic"><div><div class="label">01　SETUP</div><h2 id="scope"></h2><p id="note" class="twolines"></p></div></div>
+<div class="surface"><h3>给定不同现场信息，能认回多少条轨迹？</h3><div id="modesTable"></div></div>
+<div class="two equal wide"><div class="surface"><h3>自动对齐的净变化</h3><div id="auto"></div></div><div class="surface"><h3>步态的净变化</h3><div id="net"></div></div></div>
+<div class="surface wide"><h3>计入前端漏检和断轨后的表现</h3><div id="all"></div></div>
+<div class="surface wide"><h3>如果对面没有这个人</h3><div id="gates"></div></div></section>
+<section id="pairs"><div class="topic"><div><div class="label">02　TRANSFER</div><h2>哪些机位受益？</h2><p>同一行使用相同的查询和候选库。先比较每一对摄像头，再看合计。</p></div></div>
+<div class="surface"><div id="pairTable"></div></div>
+<details class="surface wide"><summary>逐机位逐时段展开</summary><div id="per"></div></details>
+</section>
+<section id="gait"><div class="topic"><div><div class="label">03　LEARNING</div><h2>少量本地标签能否改善步态重排？</h2><p class="twolines">补充训练只使用旧序列。图像模型和步态模型权重保持不变，先学习各项外观与运动分数的权重，再单独学习四个身体区域的步态权重。</p></div></div>
+<div class="two equal"><div class="surface"><h3>无标定</h3><div id="portable"></div></div><div class="surface"><h3>有标定</h3><div id="tuned"></div></div></div>
+<div class="surface wide" id="trainInfo"></div></section>
+<section id="tracking"><div class="topic"><div><div class="label">04　TRACKING</div><h2>单镜跟踪的代价</h2><p>检索始终使用 B8 轨迹，下面单独核对各跟踪策略。</p></div></div>
+<div class="surface"><div id="trackingTable"></div></div></section>
+<section id="clocks" hidden><div class="topic"><div><div class="label">05　SYNCHRONIZATION</div><h2>两台摄像头的时钟不一致会怎样？</h2><p>保持原有画面、检测框、轨迹和候选库，单独移动 B 的时间戳。下表为首选命中率。</p></div></div>
+<div class="surface"><div id="stressTable"></div></div></section>
+<section class="surface wide"><h3>条件与边界</h3>
+<p class="mini">主测试和补充测试均为 SCOUT 同一校园的新采集序列。原先四台摄像头参与过检测微调，另外十六台没有参加本项目训练。两次测试的视频时段和机位互不重叠，合计 60,000 帧。机位有意选取，无法排除同一个人出现在多个时段。两批分别报告，不能据此宣称跨校园可靠。</p>
+<p class="mini">只要对侧存在同一个标注身份，就计入查询。未能匹配标注的候选仍在库中。门槛只用于给轨迹附上评测标签，不参与预测。统计区间来自标注身份聚类重抽样 5,000 次，不能消除机位选择偏差。次要分析包含多次比较，区间仅供探索。</p></section>
+<div class="foot"><p id="links"></p><p>仅供授权课程组使用。候选配对需人工复核。</p></div>
+</main><script id="data" type="application/json">__PACKET__</script><script>
+"use strict";
+const el=k=>document.getElementById(k),data=JSON.parse(el('data').textContent);
+const pct=n=>n==null?"—":(n*100).toFixed(1)+"%", pp=n=>n==null?"—":(n>0?"+":"")+(n*100).toFixed(1)+" 个百分点";
+const num=n=>n==null?"—":(Number.isInteger(n)?n:n.toFixed(1)),ratio=(a,b)=>b?num(a)+" / "+num(b):"—";
+const change=n=>'<span class="'+(n>0?'profit':n<0?'loss':'quiet')+'">'+pp(n)+'</span>';
+const table=(head,body,c='')=>'<div class="table '+c+'"><table><thead><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+body.map(r=>'<tr class="'+(r.focus?'highlight':'')+'">'+r.map(t=>'<td>'+(t??"—")+'</td>').join('')+'</tr>').join("")+'</tbody></table></div>';
+const kpis=blocks=>'<div class="kpis">'+blocks.map(([k,v])=>'<div><span class="value">'+v+'</span>'+k+'</div>').join("")+'</div>';
+const metric=(title,value,memo,cl='')=>'<div><strong>'+title+'</strong><b class="'+cl+'">'+value+'</b><small>'+memo+'</small></div>';
+const notice=(t,warn=false)=>'<div class="read '+(warn?'warn':'')+'">'+t+'</div>';
+const row=(k,v)=>'<div class="check"><span>'+k+'</span><b>'+v+'</b></div>';
+const info=s=>'<p class="mini">'+s+'</p>';
+const bar=(k,v,raw,fill)=>'<div class="barline"><span>'+k+'</span><div class="bar"><i style="width:'+Math.min(100,Math.max(0,(v||0)*100))+'%;background:'+fill+'"></i></div><b>'+pct(v)+'<em>'+raw+'</em></b></div>';
+const names={main:"主测试",extension:"补充测试",overall:"全部机位",known:"原机位合计",unseen:"新机位合计",plaza:"广场 23 / 24",corridor:"走廊 12 / 15",new34:"新机位 3 / 4",new67:"新机位 6 / 7",sibling:"近距 9 / 10",oblique:"近距 18 / 19",turn13:"背向 13 / 14",turn16:"背向 16 / 17",road8:"远距 8 / 11",road20:"远距 20 / 21",short:"近距合计",back_to_back:"背向合计",far:"远距合计",overlap:"按重叠视野处理",transit:"按通行处理"};
+function options(){
+ const main=el("part").value==="main",scene=el("scene"),cfg=data.data[main?'split':'extension_split'];
+ const keys=main?['unseen','known','overall']:['overall','short','back_to_back','far'];
+ scene.replaceChildren();for(let n of [...keys,...Object.keys(cfg.pairs)])scene.add(new Option(names[n],n))
+}
+function main(){
+ const part=el('part').value,sc=el('scene').value,th=+el('cut').value,ex=part==='extension',base=data[part];
+ const auto=ex?base:data.auto,mo=ex?'motion':'quality_multi',ref=ex?'routed':'proposed',map=ex?'landmark':'selected',time=ex?'time':'uncalibrated';
+ const ao=ex?data.ext_auto:data.learn_auto,geo=ex?data.ext_geo:data.learn_geo,plan=data.data[ex?'extension_split':'split'];
+ const pairs=Object.keys(plan.pairs);
+ const batch=sc==='overall'?pairs:sc==='unseen'?['new34','new67']:sc==='known'?['plaza','corridor']:plan.categories?.[sc]||[sc];
+ const get=(pool,key,m,scene=sc,more={})=>(pool[key]||[]).find(r=>r.scene===scene&&(r.cutoff==null||r.cutoff===th)&&(m==null||r.method===m)&&Object.keys(more).every(k=>r[k]===more[k]));
+ const score=(m,pool=base,scene=sc)=>get(pool,'summary',m,scene),paired=(pool,m,b)=>get(pool,'paired',m,sc,{comparator:b});
+ const b=score('osnet'),t=score('auto'),u=score(map,auto),p=score(ref),v=score(mo);
+ const label=names[part]+'，'+names[sc];
+ el('lead').textContent=label+'。'+(b.n?'同一批 '+b.n+' 次查询中，比较自动匹配、提供现场标定和加入步态之后的首选命中情况。':'本组无满足条件的查询，保留机位与跟踪统计。');
+ el('head').innerHTML=[['OSNet 外观',b],['无标定自动对齐',u],['已标定，未加步态',p],['已标定，加步态',v]].map(([label,r])=>metric(label,pct(r.rank1),ratio(r.correct,r.n)+' 次')).join('');
+ el('scope').textContent=label;
+ el('note').textContent=ex?'补充测试换用另一组 12 台机位，4 段各 75 秒。两组背向机位按先后通行处理，其余按有重叠视野处理。远距机位可能只在远处有很小的重叠。':'主测试包括原机位的另一次采集，以及未参与项目训练的 3 / 4、6 / 7 两对新机位。原机位可使用已有路线规则。';
+ let options=[['仅 OSNet 外观','无',b],['组合外观','无',score('appearance')],['自动判断时间关系','无标定',t],['自动对齐','无标定',u],['时空规则','已知拓扑与对时',score(time)],['基础检索','已标定',p],['加步态','已标定',v]];
+ if(ex)options.push(['加入速度对照','已标定',score('velocity')],['自动对齐加步态','无标定',score('landmark_motion')]);
+ el('modesTable').innerHTML=table(['方法','现场信息','首选命中','首选率','前五率','检索 mAP','相对 OSNet'],options.map(([n,condition,r])=>{
+ let x=[n,condition,ratio(r.correct,r.n),pct(r.rank1),pct(r.rank5),pct(r.mAP),r.n?change(r.rank1-b.rank1):'—'];x.focus=r===p||r===u;return x
+ }))+info('自动模式先检查双向外观候选在时间上同时出现的比例。自动对齐会在证据充足时，尝试从同步轨迹估计两幅画面的对应关系。估计时排除被比较的这两条轨迹的坐标，支持不足时退回时间或外观评分。');
+ function summary(q){
+ if(!q)return notice('本组缺少可计算差值的成对查询。');
+ const bounds=q.low==null?'无法计算区间':'按身份聚类的 95% 区间为 '+pp(q.low)+' 至 '+pp(q.high);
+ return kpis([['改对',q.wins+' 次'],['改错',q.losses+' 次'],['净增命中',(q.wins>q.losses?'+':'')+(q.wins-q.losses)+' 次'],['有改善的时段',ratio(q.improved_blocks,q.blocks)]])+notice('首选率变化 '+pp(q.delta_rank1)+'。'+bounds+'。',q.low==null||q.low<=0)
+ }
+ el('auto').innerHTML=summary(paired(auto,map,'auto'))+info('比较无标定自动对齐与只自动判断时间关系。两种方法均不读取标定文件。');
+ el('net').innerHTML=summary(paired(base,mo,ref))+info('先固定外观与时空排序，再在前五名内加入质量加权的步态证据。后面另列用本地标签训练权重的结果。');
+ const steps=ex?[['OSNet','osnet'],['自动对齐','landmark'],['有标定',ref],['有标定加步态',mo]]:[['原机位 B8，新机位 OSNet','reference'],['已知拓扑与对时','uncalibrated'],['有标定',ref],['有标定加步态',mo]];
+ el('all').innerHTML=table(['检索办法','两侧均出现','两侧都有轨迹','单向或双向命中','占全部出现比例','双向均命中'],steps.map(([l,m])=>{
+ let r=get(base,'pipeline',m),ok=ex?r.either:r.hit_either;return [l,r.gt_common,r.mapped,ok,pct(r.gt_common?ok/r.gt_common:null),ex?r.both:r.hit_both]
+ }))+info('逐机位对、逐时段统计同时段内两侧都曾出现的标注身份。一个人在多个时段可以重复计数。只要至少一个方向的某条查询找到正确首选就计入一次。此表能显示单镜漏跟造成的损失。');
+ let gategroups=[['自动判断时间',auto,'auto'],['自动对齐',auto,map],['有标定',base,ref],['有标定加步态',base,mo]];
+ el('gates').innerHTML=table(['筛查条件','建议配对','标签一致','标签冲突','标签不明','无匹配查询误接纳','误接纳率'],gategroups.map(([l,source,m])=>{
+ let r=get(source,'gates',m);return [l,r.proposals,r.matches,r.conflicts,r.unresolved,ratio(r.accepted_no_peer,r.mapped_no_peer),pct(r.false_accept_no_peer)]
+ }))+info('前四列统计互选且通过规则筛查的候选对。后两列统计已映射查询在对侧没有同标签轨迹时，错误获得推荐的比例。未映射标签和算法漏跟会影响判断。各条件的推荐门槛有差异，系统保留人工复核。');
+ let heads=['机位对','查询','OSNet','自动判断','自动对齐','已标定','加步态','步态净增'];
+ function pairline(name,clip){
+ let r=(m,source=base)=>clip?get(source,'by_period',m,name,{clip}):score(m,source,name);
+ let o=r('osnet'),g=r(mo),f=r(ref);
+ return [(clip?Math.round(plan.test[clip][0]/10)+' 秒起　':'')+names[name],o.n,pct(o.rank1),pct(r('auto').rank1),pct(r(map,auto).rank1),pct(f.rank1),pct(g.rank1),o.n?num(g.correct-f.correct)+' 次':'—']
+ }
+ el('pairTable').innerHTML=table(heads,batch.map(n=>pairline(n)))+info('数值为首选命中率。没有真匹配的时段不计算命中率，查询数保留为零。');
+ el('per').innerHTML=table(heads,Object.keys(plan.test).flatMap(clip=>batch.map(n=>pairline(n,clip))));
+ for(let [k,src] of [['portable',ao],['tuned',geo]]){
+ const choices=[['原固定权重','fixed'],['学习外观与时空权重','learned'],['再学习步态权重','motion'],['打乱步态帧序','shuffle_mean'],['重复中间一帧','still']];
+ el(k).innerHTML=table(['对照','首选命中','首选率','检索 mAP'],choices.map(([n,m])=>{let r=score(m,src);return [n,ratio(r.correct,r.n),pct(r.rank1),pct(r.mAP)]}))+summary(paired(src,'motion','learned'))
+ }
+ const meta=data.training.calibrated;
+ el('trainInfo').innerHTML=info('学习外观与时空权重时有 '+meta.image.n_query+' 条合格查询和 '+meta.image.n_id+' 个标注身份。能为步态提供正负对照的只剩 '+meta.gait.n_query+' 条查询和 '+meta.gait.n_id+' 个身份。每条查询最多使用六个有标签的困难负例。训练包括完整的序列 2 历史回看集，所以训练结果只在序列 1 检验。')+
+ info('此处有标定分支采用面向新机位的通用规则。对于原广场和走廊，此处的固定权重参照与主实验的机位专用规则不同。原步态网络参数没有更新。打乱帧序取五次重复的均值。');
+ let det=get(base,'detection_mot',null);
+ el('clocks').hidden=!base.stress;
+ if(base.stress){
+   let keys=['early3','early1','base','late1','late3'];
+   let fmt=(name,k)=>[name,...keys.map(x=>pct(get(base,'stress',k+'_'+x).rank1))];
+   let image=pct(get(base,'stress','appearance').rank1);
+   el('stressTable').innerHTML=table(['输入条件','早 3 秒','早 1 秒','同步','晚 1 秒','晚 3 秒'],[['仅外观',...keys.map(()=>image)],fmt('无标定自动对齐','portable'),fmt('已标定通用方法','physical')])+
+   info('仅外观不使用时间。每次错时测试都会检查外观分数完全一致。有标定分支统一采用通用规则，原广场和走廊的专用规则不参与本表。这里只测试固定时差，未模拟丢帧或时钟漂移。')+
+   info('请按同一真实时刻设置各路起点。没有可靠时间信息时，选择“未知时差，只用外观”，同时关闭步态。');
+ }
+ if(ex){
+  el('trackingTable').innerHTML=table(['帧数','检测 AP50','AP50–95','IDF1','MOTA','换号','5 秒同号'],[[det.frames,pct(det.ap50),pct(det.ap5095),pct(det.idf1),pct(det.mota),det.switches,ratio(det.continuous,det.windows)]])+info('补充测试的单镜比较固定使用 B8，检测与跟踪指标按机位和时段等权计算。')
+ }else{
+  let ca=get(base,'temporal_ap','temporal'),a=get(base,'continuity','B8'),s=get(base,'continuity','B9-S'),e=get(base,'temporal_summary','extended_B8');
+  let describe=(n,r)=>[n,pct(r.idf1_macro??r.idf1),pct(r.mota_macro??r.mota),r.switches,r.missed_boxes??r.fn,r.false_boxes??r.fp,ratio(r.continuous,r.windows),ratio(r.measured,r.windows)];
+  el('trackingTable').innerHTML=table(['跟踪器','IDF1','MOTA','换号','漏跟框','误报框','5 秒同号','同号且全程实测'],[describe('B8',a),describe('B9-S',s),describe('B8 补轨迹两端',e)])+
+   info('B8 补轨迹两端使用原来的轨迹和编号，只在两端寻找几何相符的真实检测框。未在缺失时刻外推新框。5 秒同号包含原跟踪器的插值，最后一列只认实际检测。')+
+   table(['检测分值','检测 AP50','AP50–95'],[['YOLO 原始分值',pct(det.mAP50_macro),pct(det.mAP5095_macro)],['相邻帧重新评分',pct(ca.ap50),pct(ca.ap5095)]])+info('相邻帧模型用序列 2 的检测和标注训练。重新评分不移动检测框，也不改变本次跨镜候选库。')
+ }
+ const low=get(base,'curves',null,sc,{policy:'all'}),original=get(base,'curves',null,sc,{policy:'h50'});
+ el('trackingTable').innerHTML+=info('上表取检测置信度不低于 0.05 的候选框，包含全部有效标注。');
+ if(low&&original){
+  let make=(n,r)=>[n,r.frames,pct(r.AP50),pct(r.AP50_95)];
+  el('trackingTable').innerHTML+='<h3>放宽分值下限后的检测曲线</h3>'+table(['标注范围','帧数','AP50','AP50–95'],[make('全部有效标注',low),make('忽略低于 50 像素的行人',original)])+info('使用相同检测器重新保留置信度不低于 0.001 的框。第二行与原项目 B7 的检测评测口径一致。两次测量的检测置信度下限均不改变跨镜检索输入。');
+ }
+ let prefix=ex?'extension':'automatic',mtr=ex?'extension_metric':'metric';
+ el('links').innerHTML='<a href="index.html">项目入口</a>　<a href="00_跨镜检索与步态实测.html">主实验</a>　<a href="results/'+prefix+'/summary.csv" download>迁移实测表</a>　<a href="results/'+mtr+'/calibrated/summary.csv" download>有标定训练表</a>　<a href="results/'+mtr+'/portable/summary.csv" download>无标定训练表</a>';
+}
+options();main();el('part').addEventListener('change',()=>{options();main()});for(let id of ['scene','cut'])el(id).addEventListener('change',main)
+</script></body></html>

@@ -1,0 +1,4 @@
+# CUDA 12.8 PyTorch runtime (install before requirements.lock or requirements.txt)
+--index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128

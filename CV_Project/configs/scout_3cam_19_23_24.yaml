@@ -1,0 +1,58 @@
+dataset:
+  name: SCOUT_seq2_3cam_19_23_24
+  root: ${PROJECT_ROOT}/Datasets/SCOUT/scout
+  sequence: sequence_2
+  split: test
+  fps: 10
+  resolution: [1920, 1080]
+
+cameras:
+  - id: cam_19
+    label: "SCOUT Seq2 Cam19 (外侧入口)"
+    frames_dir: ${PROJECT_ROOT}/Datasets/SCOUT/scout/images/sequence_2/cam_19
+    calibration_yaml: ${PROJECT_ROOT}/Datasets/SCOUT/scout/calibrations/cam_19.json
+    fps: 10
+    start_frame: 8400
+    end_frame: 9599
+    start_time_sec: 0.0
+    rois:
+      - name: entry_zone
+        polygon: [[60, 180], [1860, 180], [1860, 1060], [60, 1060]]
+
+  - id: cam_23
+    label: "SCOUT Seq2 Cam23 (重叠广场A)"
+    frames_dir: ${PROJECT_ROOT}/Datasets/SCOUT/scout/images/sequence_2/cam_23
+    calibration_yaml: ${PROJECT_ROOT}/Datasets/SCOUT/scout/calibrations/cam_23.json
+    fps: 10
+    start_frame: 8400
+    end_frame: 9599
+    start_time_sec: 0.0
+    rois:
+      - name: plaza_a
+        polygon: [[60, 160], [1860, 160], [1860, 1060], [60, 1060]]
+
+  - id: cam_24
+    label: "SCOUT Seq2 Cam24 (重叠广场B)"
+    frames_dir: ${PROJECT_ROOT}/Datasets/SCOUT/scout/images/sequence_2/cam_24
+    calibration_yaml: ${PROJECT_ROOT}/Datasets/SCOUT/scout/calibrations/cam_24.json
+    fps: 10
+    start_frame: 8400
+    end_frame: 9599
+    start_time_sec: 0.0
+    rois:
+      - name: plaza_b
+        polygon: [[60, 160], [1860, 160], [1860, 1060], [60, 1060]]
+
+topology:
+  - from: cam_19
+    to: cam_24
+    overlap: false
+    t_min_sec: 5.0
+    t_max_sec: 32.0
+    bidirectional: true
+  - from: cam_23
+    to: cam_24
+    overlap: true
+    t_min_sec: 0.0
+    t_max_sec: 5.0
+    bidirectional: true

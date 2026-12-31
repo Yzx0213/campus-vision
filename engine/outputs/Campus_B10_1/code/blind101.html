@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>独立复核 · 仅限获授权的课程组成员</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Microsoft YaHei',sans-serif;background:#f3f5f3;color:#1a3541}
+main,header{width:min(1110px,93%);margin:0 auto}header{padding:19px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:23px;margin:3px 0 5px}h2{font-size:17px;margin:0 0 9px}p{margin:5px 0 11px}small{color:#47706c;font-size:13px}
+header b{font-weight:650;font-size:18px}main{display:grid;grid-template-columns:minmax(0,1fr) 335px;gap:18px}
+article,aside{background:white;padding:18px;border:1px solid #d7e0dd;border-radius:11px;min-width:0}
+img{width:100%;height:auto;border-radius:5px;display:block}figure{margin:0 0 12px}figcaption{font-weight:650;color:#365758;margin:7px 0}
+button{appearance:none;font:inherit;font-weight:600;border:1px solid #bdcdc9;border-radius:7px;background:#fff;padding:8px 12px;color:#22544d;cursor:pointer}
+button:hover{background:#eef6f3}button:disabled{opacity:.5;cursor:default}button[aria-pressed=true],#save{background:#08695c;border-color:#08695c;color:#fff}
+#bar{width:100%;accent-color:#09695b}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.answers button{width:100%;display:flex;justify-content:space-between;margin:9px 0}
+#pageSet{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-height:138px;overflow:auto}
+#pageSet button{padding:4px 2px;font-size:13px}#pageSet .done{color:#066f61;background:#dff2eb}#pageSet [aria-current=true]{border:2px solid #0c564f}
+aside section{margin:17px 0 12px;border-top:1px solid #e2e8e5;padding-top:14px}
+#message{font-size:14px;color:#8c4519}#index{color:#016556}article p,aside p{color:#4f656b;font-size:14px}
+@media(max-width:850px){main{grid-template-columns:minmax(0,1fr)}header{padding:12px 0}h1{font-size:19px}article,aside{padding:12px}figure{margin:0 0 6px}.answers button{margin:6px 0}main{padding-bottom:20px}}
+</style></head>
+<body>
+<header><b>独立复核　/　双镜片段</b><small>授权组内使用　·　不得转发或公开展示</small></header>
+<main><article><small id="index"></small><h1>两段画面中的行人是同一人吗？</h1>
+<figure><figcaption>片段一</figcaption><img id="first" alt="第一段按时间排列的五帧" width="720" height="252"></figure>
+<figure><figcaption>片段二</figcaption><img id="second" alt="第二段按时间排列的五帧" width="720" height="252"></figure>
+<p>每行从左向右依时间排列，两行的列不必同步。仅展示检测框下部的五次观测，低分辨率、遮挡、混入他人或疑似跟错时，请选“证据不足”。</p>
+</article>
+<aside><h2 id="progress"></h2><progress id="bar"></progress><div class="answers">
+<button data-vote="same">同一人 <span>1</span></button><button data-vote="different">不同人 <span>2</span></button><button data-vote="uncertain">证据不足 <span>3</span></button>
+</div><div class="row"><button id="prev">上一对</button><button id="next">下一对</button><button id="undo">清除</button></div>
+<section><div id="pageSet"></div></section>
+<section><div class="row"><button id="save">导出进度</button><button id="load">导入进度</button><input type="file" accept=".csv" id="file" hidden></div>
+<p role="status" id="message"></p><p>记录只留在本页，关闭前请导出 CSV。更换设备可在同一评审页导入。数字键 1、2、3 记录判断，左右方向键切换。</p></section></aside></main>
+<script id="packet" type="application/json">__CARDS__</script>
+<script>
+'use strict';
+const e=id=>document.getElementById(id),{cards,batch}=JSON.parse(e('packet').textContent),vocab=['same','different','uncertain'];
+const votes=new Map(),names=new Set(cards.map(c=>c.id)),buttons=[...document.querySelectorAll('[data-vote]')];
+let pos=0;
+const items=cards.map((x,i)=>{
+ const b=document.createElement('button');b.type='button';b.textContent=i+1;b.onclick=()=>change(i);e('pageSet').append(b);return b;
+});
+function show(msg=''){
+ const item=cards[pos],v=votes.get(item.id);
+ e('progress').textContent='已完成 '+votes.size+' / '+cards.length+' 对';e('bar').max=cards.length;e('bar').value=votes.size;
+ e('index').textContent='第 '+(pos+1)+' 对　·　'+item.id;
+ items.forEach((b,i)=>{b.classList.toggle('done',votes.has(cards[i].id));b.setAttribute('aria-current',String(pos===i))});
+ e('prev').disabled=pos===0;e('next').disabled=pos+1===cards.length;e('undo').disabled=!v;
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vote===v)));e('message').textContent=msg;
+ e('save').textContent=votes.size===cards.length?'导出全部结果':'导出进度'
+}
+function change(i){
+ pos=Math.max(0,Math.min(i,cards.length-1));
+ const x=cards[pos];
+ e('first').src='data:image/jpeg;base64,'+x.pictures[0];e('second').src='data:image/jpeg;base64,'+x.pictures[1];show();
+ const panel=e('pageSet'),node=items[pos];
+ if(node.offsetTop-panel.offsetTop<panel.scrollTop||node.offsetTop-panel.offsetTop+node.offsetHeight>panel.scrollTop+panel.clientHeight)panel.scrollTop=node.offsetTop-panel.offsetTop;
+ if(innerWidth<850)scrollTo(0,0);
+}
+buttons.forEach(b=>b.onclick=()=>{votes.set(cards[pos].id,b.dataset.vote);show(votes.size===cards.length?'已全部完成，请导出结果。':'已记录。点击下一对继续。')});
+e('prev').onclick=()=>change(pos-1);e('next').onclick=()=>change(pos+1);
+e('undo').onclick=()=>{votes.delete(cards[pos].id);show('已清除当前判断。')};
+addEventListener('keydown',event=>{
+ if(event.repeat||event.metaKey||event.ctrlKey||event.altKey)return;
+ if(['1','2','3'].includes(event.key))buttons[+event.key-1].click();
+ if(event.key==='ArrowLeft')change(pos-1);
+ if(event.key==='ArrowRight')change(pos+1);
+});
+const heading='batch,case,decision';
+e('save').onclick=()=>{
+ const data=[heading,...cards.map(c=>[batch,c.id,votes.get(c.id)||''].join(','))].join('\r\n')+'\r\n';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+data],{type:'text/csv;charset=utf-8'}));
+ a.download='audit_'+batch+'_'+votes.size+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ show('已请求导出 '+votes.size+' 对判断，请确认下载完成。');
+};
+e('load').onclick=()=>e('file').click();
+e('file').onchange=async event=>{
+ const f=event.target.files[0];if(!f)return;event.target.value='';
+ try{
+  if(f.size>65536)throw Error('文件过大');
+  const rows=(await f.text()).replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+  if(rows.shift()!==heading||rows.length!==cards.length)throw Error('表格不完整');
+  const seen=new Set(),data=new Map();
+  for(const row of rows){
+   const [token,id,v,...rest]=row.split(',');
+   if(token!==batch||!names.has(id)||seen.has(id)||rest.length||(!vocab.includes(v)&&v!==''))throw Error('批次或表格格式不匹配');
+   if(v&&votes.has(id)&&votes.get(id)!==v)throw Error('已有不同判断，先导出保留后重新打开页面');
+   if(v)data.set(id,v);
+   seen.add(id);
+  }
+  data.forEach((v,k)=>votes.set(k,v));
+  let i=cards.findIndex(x=>!votes.has(x.id));change(i<0?0:i);show('已导入 '+data.size+' 对判断。');
+ }catch(err){show('未导入。'+err.message)}
+};
+change(0);
+</script></body></html>

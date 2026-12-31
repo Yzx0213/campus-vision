@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="校园跨摄像头行人检测与轨迹分析系统 · 选题 5 课程实践">
+  <title>校园视迹 · 跨摄像头行人检测与轨迹分析</title>
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.documentElement.dataset.theme=localStorage.getItem('cv11.theme')==='dark'?'dark':'light';
+      const savedRail=localStorage.getItem('cv11.fold');
+      document.documentElement.classList.toggle('fold',savedRail?savedRail==='yes':matchMedia('(max-width: 1099px)').matches);
+    } catch {}
+  </script>
+  <link rel="icon" href="/static/mark.svg?v=1.1" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/course.css?v=1.1.8">
+  <link rel="stylesheet" href="/static/styles.css?v=1.1">
+  <link rel="stylesheet" href="/static/responsive.css?v=1.1.7">
+  <script defer src="/static/core.js?v=1.1.12.4.7"></script>
+  <script defer src="/static/timeline.js?v=1.1.12.405"></script>
+  <link rel="stylesheet" href="/static/replay.css?v=1.1.11">
+  <script defer src="/static/replay-model.js?v=1.1.12.408"></script>
+  <script defer src="/static/b9-recovery.js?v=1.1.11"></script>
+  <script defer src="/static/replay-focus.js?v=1.1.12.409"></script>
+  <script defer src="/static/replay-story.js?v=1.1.12.2"></script>
+  <script defer src="/static/app.js?v=1.1.12.407"></script>
+  <script defer src="/static/analytics.js?v=1.1.12.2"></script>
+  <script defer src="/static/review.js?v=1.1.12"></script>
+  <script defer src="/static/management.js?v=1.1.12.4"></script>
+  <script defer src="/static/page-help.js?v=1.1.12.405"></script>
+  <script defer src="/static/b101-core.js?v=1.1.12"></script>
+  <script defer src="/static/b101.js?v=1.1.12.410"></script>
+  <script defer src="/static/b101-review.js?v=1.1.12.410"></script>
+  <script defer src="/static/b101-correct.js?v=1.1.12.409"></script>
+  <script defer src="/static/b101-pairs.js?v=1.1.12.4.7"></script>
+  <script defer src="/static/b101-motion.js?v=1.1.12.4.7"></script>
+  <script defer src="/static/b101-criteria.js?v=1.1.12.4.7"></script>
+  <script defer src="/static/b101-decisions.js?v=1.1.12.4.7"></script>
+  <script defer src="/static/b101-results.js?v=1.1.12.408"></script>
+  <script defer src="/static/b101-lab.js?v=1.1.12.4"></script>
+  <script defer src="/static/b101-markers.js?v=1.1.12.408"></script>
+  <script defer src="/static/b101-repair.js?v=1.1.12.4.7"></script>
+  <script defer src="/static/main.js?v=1.1.12.408"></script>
+<link rel="stylesheet" href="/static/b6.css?v=1.1.8">
+  <link rel="stylesheet" href="/static/b101.css?v=1.1.12">
+  <link rel="stylesheet" href="/static/b101-correct.css?v=1.1.12.2">
+  <link rel="stylesheet" href="/static/b101-nav.css?v=1.1.12.4">
+  <link rel="stylesheet" href="/static/b101-upload.css?v=1.1.12.4">
+  <link rel="stylesheet" href="/static/b101-decisions.css?v=1.1.12.4.7">
+  <link rel="stylesheet" href="/static/b101-repair.css?v=1.1.12.407">
+<style>#b101-legacy,button[data-tab="review"]{display:none!important}</style>
+</head>
+<body>
+  <a class="skip" href="#content">跳至正文</a>
+  <aside class="rail" aria-label="校园视迹">
+    <a class="brand" aria-label="校园视迹，返回回放" href="#sync"><img src="/static/mark.svg?v=1.1" width="34" height="34" alt=""><span>校园视迹<small>Campus Vision</small></span></a>
+    <button type="button" class="switcher" data-action="switcher" aria-label="快速跳转" aria-keyshortcuts="Control+k"></button>
+    <nav id="navigation" aria-label="主要功能"></nav>
+    <div class="rail-bottom">
+      <a href="/static/b9.html" target="_blank" rel="noopener" class="guide b9link" title="B9 换号诊断、同镜找回与跨镜复核"><strong>B9</strong><span>跟踪诊断 ↗</span></a>
+      <button class="guide" data-action="guide" aria-label="演示指引"></button>
+      <button class="theme" data-action="theme" aria-label="切换主题"></button>
+      <div class="system"><span><i class="led"></i><b id="service">连接中</b></span>
+      <small id="health-pill">正在检查计算设备</small></div>
+    </div>
+  </aside>
+  <div class="shell">
+    <header class="top">
+      <div class="heading"><button id="rail-toggle" class="mini" type="button" data-action="rail" aria-controls="navigation" aria-label="收起侧栏"></button>
+        <img class="mobile-logo" width="28" height="28" src="/static/mark.svg?v=1.1" alt="校园视迹"><h1 id="title">多路回放</h1><span id="dataset-badge" class="tag"></span>
+        <button id="page-help" type="button" data-action="pageHelp" aria-label="本页说明" aria-keyshortcuts="Shift+/" aria-haspopup="dialog"></button></div>
+      <div class="toolbar" id="run-tools">
+        <label for="run-select" class="picker-label">任务</label>
+        <select id="run-select" aria-label="当前任务" disabled><option>正在读取…</option></select>
+        <button type="button" class="icon-btn" id="refresh-btn" title="重新读取任务" aria-label="重新读取任务" data-action="refresh"></button>
+        <button type="button" id="export-shortcut" class="primary" data-tab="export" disabled>结果导出</button>
+      </div>
+      <div id="review-tools" class="toolbar" hidden></div>
+      <div class="top-options">
+        <button class="mini jump-mini" type="button" data-action="switcher" aria-label="快速跳转"></button>
+        <button class="mini theme-mini" type="button" data-action="theme" aria-label="切换主题"></button>
+      </div>
+    </header>
+    <div id="alert-banner" role="alert" hidden></div>
+    <main id="content" tabindex="-1"></main>
+    <footer><span>校园跨摄像头行人检测与轨迹分析系统</span><span>选题 05　·　B10.1　/　v1.1.12 · 演示修订 4.7</span></footer>
+  </div>
+  <div id="track-tip" role="tooltip" hidden></div>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-head"><h2 id="modal-title"></h2><button id="modal-close" class="icon-btn" aria-label="关闭窗口" data-action="close"></button></div>
+    <div id="modal-body"></div>
+  </dialog>
+  <noscript>请使用支持 JavaScript 的浏览器打开本机课程系统。</noscript>
+</body>
+</html>

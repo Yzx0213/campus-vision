@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';media-src 'self' file:;img-src data:;connect-src 'none';base-uri 'none';object-src 'none'">
+<title>校园跨摄像头行人检测与轨迹分析 · 选题 5</title>
+<style>
+:root{--bg:#f3f5f2;--ink:#102f3a;--teal:#03695e;--muted:#48626b;--sep:#d4dfdb;--alt:#a64d22;--dark:#11313b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--dark);color:#fff}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid #db8f48;outline-offset:4px}
+.wrap{width:min(1160px,92%);margin:auto}.line,nav,.links,.row,.pills{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.line{min-height:70px;border-bottom:1px solid #3c5d65;font-size:14px;font-weight:600}.brand{display:inline-flex;align-items:center;gap:16px;letter-spacing:.04em}.brand b{color:#83e3cd;font-size:18px}nav{gap:26px}
+header a{color:#daefeb}.hero{display:grid;grid-template-columns:1fr 1.18fr;gap:44px;align-items:center;padding:52px 0 49px}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:#8ae1c9;font-weight:650}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,3.1vw,46px);line-height:1.37;letter-spacing:.01em;margin:12px 0 17px}
+.hero p{color:#d0dfe0;font-size:16px;margin:0 0 28px;max-width:460px}
+.links{justify-content:flex-start;gap:12px}.btn{display:inline-block;padding:10px 18px;border-radius:6px;color:#e8faf6;border:1px solid #66828a;font-weight:600;font-size:15px}
+.btn:first-child{background:#92ead2;color:#0e433f;border-color:#92ead2}.btn:hover{background:#fff;color:#123840;text-decoration:none}
+video{display:block;aspect-ratio:16/9;width:100%;border-radius:11px;background:#102832;box-shadow:0 0 0 1px #58747b}
+figcaption{color:#bfd3d5;display:flex;gap:14px;justify-content:space-between;font-size:13px;margin-top:12px}figure{margin:0;min-width:0}
+main{padding:39px 0}.row{margin:0 0 15px}h2{font-size:23px;line-height:1.4}.pills{gap:6px;justify-content:start}
+button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted);border-radius:6px;border:1px solid transparent;padding:7px 12px}button[aria-pressed=true]{background:#d9ece4;color:#035e57}button:hover{border-color:var(--sep)}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--sep);background:white;border-radius:11px;padding:25px 0;margin:10px 0 13px}
+.numbers>div{padding:0 26px;border-right:1px solid var(--sep)}.numbers>div:last-child{border:none}
+.numbers b{color:var(--teal);font-size:clamp(23px,2.2vw,33px);display:block;letter-spacing:-.02em;line-height:1.6;font-weight:650}
+.numbers .before{font-weight:500;color:#566e78}.numbers i{font-style:normal;font-weight:400;color:#80989c;font-size:.75em;vertical-align:2px}
+.dim,.numbers small,footer{color:var(--muted);font-size:14px}.dim{max-width:1010px}.section{margin-top:38px;padding-top:30px;border-top:1px solid var(--sep)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.entry{background:white;display:flex;flex-direction:column;align-items:start;padding:24px 23px 21px;border-radius:10px;border:1px solid var(--sep);min-width:0;color:inherit}
+.entry:hover{text-decoration:none;border-color:#68afa4}.entry:hover strong{text-decoration:underline;text-underline-offset:5px}
+.entry b{color:var(--teal);font-size:13px;letter-spacing:.08em}.entry h3{font-size:19px;margin:9px 0 6px}.entry p{font-size:15px;color:var(--muted);margin-bottom:20px;flex-grow:1}
+.entry strong{color:var(--teal);font-size:15px}.row a{font-weight:600;font-size:15px}
+.compare{display:grid;grid-template-columns:.9fr 1.2fr;gap:34px;align-items:start}.compare p{margin-top:12px}.tbl{background:white;border:1px solid var(--sep);border-radius:10px;min-width:0;overflow-x:auto}
+table{border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px;width:100%}td,th{padding:14px;border-bottom:1px solid var(--sep)}th{background:#e7eeeb;color:var(--muted)}th:first-child,td:first-child{text-align:left}td:nth-child(4){font-weight:650;color:var(--teal)}tr:last-child td{border-bottom:none}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px}.shelf{margin-top:12px}.shelf a{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--sep);font-size:15px;font-weight:600}.shelf small{color:var(--muted);font-size:13px;font-weight:400}.split .dim{margin-top:16px}
+footer{padding:23px 0 36px;border-top:1px solid var(--sep)}footer .row{margin-bottom:6px}
+@media(max-width:980px){.hero{grid-template-columns:1fr 1fr;gap:25px}.hero p{font-size:15px}.btn{padding:8px 12px}.numbers>div{padding:0 17px}.numbers b{font-size:23px}.compare{grid-template-columns:1fr;gap:15px}.cols{gap:12px}.entry{padding:18px 16px}}
+@media(max-width:780px){.hero,.cols,.split{grid-template-columns:1fr}.hero{padding:27px 0 29px}.line{padding:14px 0;gap:8px}nav{gap:20px}.hero p{margin-bottom:18px;max-width:none}.numbers{grid-template-columns:1fr;padding:0}.numbers>div{border:none;border-bottom:1px solid var(--sep);padding:14px 18px}.numbers b{font-size:24px}h1{font-size:clamp(27px,6.5vw,34px)}h2{font-size:21px}.pills{gap:2px}button{padding:6px 9px}.wrap{width:92%}.split{gap:28px}.section{margin-top:25px;padding-top:22px}.entry p{margin-bottom:12px}.entry h3{margin:5px 0}.shelf a{font-size:14px}main{padding-top:25px}td,th{padding:11px}.btn{font-size:14px}.brand{gap:11px}}
+.checks{display:flex;flex-wrap:wrap;gap:9px 14px;margin:14px 0;color:var(--muted);font-size:14px;align-items:center}
+.checks select{font:inherit;color:#174849;padding:7px 10px;border-radius:6px;background:white;border:1px solid #bbccc9;margin-left:6px;cursor:pointer}
+#repRows tr:last-child td{background:#e8f5f0;font-weight:650;color:#0b5951}
+#replica .tbl{overflow-x:auto;margin:14px 0}#replica th,#replica td{white-space:nowrap}
+#replica b{color:var(--teal)}#repText{font-weight:600;font-size:16px;color:#174849}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="line"><div class="brand"><b>CV / 05</b><span>计算机视觉课程项目</span></div><nav><a href="#experiments">实验对照</a><a href="#demo">双镜回放</a><a href="#materials">答辩材料</a></nav></div>
+<div class="hero"><div><div class="eyebrow">SCOUT　 /　 校园行人分析　 /　 B10.1</div>
+<h1>跨摄像头行人检测<br>与轨迹分析</h1><p>同一个人离开一台相机的画面后，能否在另一台相机里找回？从单镜跟踪到跨镜候选，分别检验远景检测、空间约束和步态的作用。</p>
+<div class="links"><a class="btn" href="demo/auto/index.html">打开双镜回放　↗</a><a class="btn" href="课程答辩.pptx" download>答辩 PPT</a><a class="btn" href="项目实施报告.pdf">阅读报告</a></div></div>
+<figure><video controls playsinline preload="auto" muted aria-label="两路匿名轨迹与区域统计的四十五秒演示" src="双镜分析演示.mp4"></video>
+<figcaption><span>45 秒演示　·　匿名轨迹与区域统计</span><a href="双镜分析演示.mp4">打开视频　↗</a></figcaption></figure></div></div></header>
+<main class="wrap">
+<div class="row"><h2>远景增强前后</h2><div class="pills" id="picker"></div></div>
+<div id="stats" class="numbers" aria-live="polite"></div>
+<p class="dim" id="summary"></p>
+<div class="section" id="experiments"><div class="row"><h2>三组核心实验</h2><a href="实验记录.html">查看划分和版本记录　↗</a></div>
+<div class="cols">
+<a class="entry" href="00_跨镜检索与步态实测.html"><b>01　/　24,000 帧</b><h3>步态能否纠正识别错误？</h3><p>保持轨迹和候选库不变，比较加入步态前后、不同轮廓窗口与打乱帧序的结果。</p><strong>查看主测试　→</strong></a>
+<a class="entry" href="00_新机位与训练对照.html"><b>02　/　36,000 帧</b><h3>换一组摄像头还能用吗？</h3><p>再换 12 路画面。按近距、远距和背向机位比较自动接入、相机标定和轻量训练。</p><strong>查看机位迁移　→</strong></a>
+<a class="entry" href="00_远景检测与全流程.html"><b>03　/　12,960 帧</b><h3>从检测到跨镜能找回多少人？</h3><p>在另一批时段分开比较分辨率与微调的贡献，检查单镜同号率和实际找回人次。</p><strong>查看全流程结果　→</strong></a>
+</div></div>
+<div class="section compare"><div><h2>步态适合做辅助证据吗？</h2><p class="dim">主测试中，加入步态后有 2 次首选从错误变为正确。重复单帧和打乱顺序也能改变排名。表中为命中次数，乱序列取五次平均。各行使用的机位和样本不同。</p><a href="01_步态纠错实验.html">切换步态输入，逐条重算候选名次 →</a></div>
+<div class="tbl"><table><thead><tr><th>分组</th><th>查询</th><th>不加步态</th><th>有序</th><th>单帧</th><th>乱序</th></tr></thead><tbody id="gaits"></tbody></table></div></div>
+<div class="section" id="replica"><div class="row"><h2>换六个时段，步态收益能否重现？</h2><a href="results/repeat/pipeline.csv" download>下载人次统计　↓</a></div>
+<p class="dim">在补充测试中，20/21 号机位贡献了七次改对中的六次，13/14 没有可评分查询。我们为此另选 9,760 帧做复查。先看原检测器，再检查增强检测器改变了多少可用轨迹。14 号机位在另一个序列参与了增强模型微调。</p>
+<div class="checks"><label>机位<select id="repScene"><option value="road20">20 / 21　重叠</option><option value="turn13">13 / 14　通行</option></select></label><label>检测<select id="repArm"><option value="old">原版 B7</option><option value="far">远景增强</option></select></label><label>轨迹映射支持度<select id="repCut"><option value="0.3">30%</option><option value="0.5">50%</option></select></label></div>
+<p id="repText" aria-live="polite"></p>
+<div class="tbl"><table><thead><tr><th>时段</th><th>共同出现</th><th>两侧成轨</th><th>查询</th><th>不加步态</th><th>有序</th><th>单帧</th><th>乱序</th><th>首选命中人次</th></tr></thead><tbody id="repRows"></tbody></table></div>
+<p id="repCohort" class="dim"></p>
+<p class="dim">“两侧成轨”要求两路都能映射到同一个标注编号。步态各列是双向查询首选命中次数。最后一列对有序方案按人次去重，任一方向命中即计入。横线表示没有可评分查询。</p></div>
+<div class="section" id="newStudy" hidden>
+<div class="row"><h2>三台此前没评测过的摄像头，表现如何？</h2><a href="results/tiles/front.csv" download>查看逐机位结果　↓</a></div>
+<p class="dim" id="tileScope"></p>
+<div class="tbl"><table><thead><tr><th>机位</th><th>原 AP50</th><th>新 AP50</th><th>原 IDF1</th><th>新 IDF1</th><th>原 MOTA</th><th>新 MOTA</th></tr></thead><tbody id="tileView"></tbody></table></div>
+<p id="tileAnalysis"></p><p class="dim">各机位、各时段等权平均。三台机位只做单镜检测跟踪，跨镜结果另取十台相机的五个机位对。两组均取自同一校园。</p>
+</div>
+<div class="section split"><div id="demo"><h2>从两路视频到复核意见</h2><div class="shelf" id="sample"></div>
+<p class="dim">各模式分别分析同一对 36 秒样片。轨迹条数仅用于检查软件，可查看步态质量、选择候选、记录判断和导出复核表。加载原视频须具备授权。</p>
+<p class="dim"><a href="复现说明.html#part-7">如何接入新的两路视频 ↗</a>　同步远景可先用组内运行包的 11 号入口，无需事先标注。时间未知时选仅外观。步态默认作为对照保留。</p></div>
+<div id="materials"><h2>报告与答辩材料</h2>
+<div class="shelf"><a href="项目实施报告.pdf">项目实施报告<small>PDF　·　阅读版</small></a><a href="项目实施报告.docx" download>可编辑报告<small>Word</small></a>
+<a href="课程答辩.pptx" download>技术答辩与讲者备注<small>PowerPoint</small></a><a href="答辩讲稿与问答.html">三人讲稿与常见问题<small>答辩准备</small></a>
+<a href="复现说明.html">软件与实验复现<small>运行指南</small></a><a href="隐私与授权.html">隐私保护与数据授权<small>使用范围</small></a></div></div></div>
+</main>
+<footer class="wrap"><div class="row"><span>校园跨镜轨迹分析　·　课程研究　·　B10.1</span><a href="README.html">阅读项目说明</a></div>全部演示在本机运行。局部编号不代表真实身份。未验证跨校园泛化，模型建议仍需复核。</footer>
+<script type="application/json" id="packet">__DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),data=JSON.parse($('packet').textContent);
+const fmt=x=>x.toLocaleString('zh-CN',{maximumFractionDigits:1}),pct=x=>(x*100).toFixed(2)+'%';
+const labels={unseen:'未训练八路',distant:'远景四路',other:'另四路',known:'原四路',overall:'全部十二路'};
+function change(scene){
+ const {old:a,far:b}=data[scene],pair=(x,y)=>'<span class="before">'+x+'</span><i> → </i>'+y;
+ const points=[['检测 AP50',pair(pct(a.ap),pct(b.ap)),'计入全部有效标注'],['跟踪 IDF1',pair(pct(a.idf),pct(b.idf)),'机位与时段等权平均'],['跨镜至少一向首选命中',pair(fmt(a.hit),fmt(b.hit))+' 人次','两侧共同出现 '+fmt(b.total)+' 人次']];
+ $('stats').innerHTML=points.map(([t,v,d])=>'<div>'+t+'<b>'+v+'</b><small>'+d+'</small></div>').join('');
+ $('summary').textContent='追加实验 · '+labels[scene]+'，共 '+fmt(a.frames)+' 帧。左侧为 B7 长边 960，右侧为远景微调长边 '+data.side+'。两组均使用 OSNet 做跨镜匹配。同一人在不同时段或机位对中会重复计数。';
+ document.querySelectorAll('#picker button').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.scene===scene)));
+}
+for(const [k,t] of Object.entries(labels)){const a=document.createElement('button');a.textContent=t;a.dataset.scene=k;a.onclick=()=>change(k);$('picker').append(a)}
+change('unseen');
+$('gaits').innerHTML=data.comparison.map(r=>'<tr>'+r.map(t=>'<td>'+(typeof t==='number'?fmt(t):t)+'</td>').join('')+'</tr>').join('');
+const controls=['repScene','repArm','repCut'].map($);
+function replication(){
+ const a=data.repeat[controls.map(x=>x.value).join('_')],z=a.rows.at(-1);
+ const [n,off,on,people]=a.new;
+ $('repRows').innerHTML=a.rows.map(row=>'<tr>'+row.map(t=>'<td>'+(t===null?'—':typeof t==='number'?fmt(t):t)+'</td>').join('')+'</tr>').join('');
+ const outcome=z[3]?'步态首选命中 '+z[4]+' → '+z[5]+' / '+z[3]:'无可评分查询';
+ $('repText').textContent='全部标注 AP50 为 '+pct(a.ap)+'，跟踪 IDF1 为 '+pct(a.idf)+'。'+outcome+'。';
+ const second=n?'先前没有在这对机位参与过评分的 '+people+' 个标注编号，共 '+n+' 次查询。加入步态前后分别命中 '+off+' 次和 '+on+' 次。':'本组没有此前未评分的可用查询。';
+ $('repCohort').textContent='在两侧共同出现的 '+z[1]+' 人次中，前后两机位分别能映射 '+a.side[0]+'、'+a.side[1]+' 人次，交集为 '+z[2]+'。'+second;
+}
+controls.forEach(el=>el.onchange=replication);replication();
+if(data.last){
+ const t=data.last;
+ $('newStudy').hidden=false;
+ $('tileScope').textContent='在 488 张验证图和 640 帧跟踪校准画面上比较六种配置。随后用 7,800 帧新画面比较原方案（远景整帧）与备选方案（'+t.name+'）。';
+ $('tileView').innerHTML=t.rows.map(r=>'<tr>'+r.map((x,i)=>'<td>'+(i?pct(x):x)+'</td>').join('')+'</tr>').join('');
+ $('tileAnalysis').textContent='另十路共 '+t.common+' 个共同人次。固定 OSNet，至少一个方向跨镜首选命中从 '+t.hits[0]+' 人次变为 '+t.hits[1]+' 人次。'+(t.enabled?'备选方案通过了预设检查，原方案继续保留。':'备选方案未通过全部预设检查，保留原有配置。');
+}
+for(const [k,t,url] of [['portable','远景 · 无标定学习权重','portable/'],['trained','远景 · 有标定学习权重','trained/'],['auto','无标定自动','auto/'],['selfmap','无标定自动对齐','selfmap/'],['reference','地面投影与标定',''],['epipolar','同步极线约束','epipolar/'],['detail','远景增强与极线约束','detail/'],['adaptive','自动检测与极线约束','adaptive/']]){
+ const a=document.createElement('a'),r=data.demo[k],text=document.createElement('small');
+ a.href='demo/'+url+'index.html';a.textContent=t;
+ text.textContent=r?r.tracks.join(' / ')+' 条轨迹 · '+r.priority+' 对优先复核':'双镜回放';a.append(text);$('sample').append(a)
+}
+</script>
+</body></html>

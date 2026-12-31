@@ -1,0 +1,69 @@
+paths:
+  project_root: ${PROJECT_ROOT}
+  datasets_dir: ${PROJECT_ROOT}/Datasets
+  weights_dir: ${PROJECT_ROOT}/weights
+  outputs_dir: ${PROJECT_ROOT}/outputs
+  experiments_dir: ${PROJECT_ROOT}/experiments
+  cache_dir: ${PROJECT_ROOT}/.cache
+
+data:
+  use_real_timestamps: true
+
+detector:
+  model: yolov8s.pt
+  weights_path: ${PROJECT_ROOT}/weights/yolov8s.pt
+  # Ultralytics BYTETracker._split_detections checks strict `scores > track_low_thresh` (0.10).
+  # Setting detector.conf=0.05 ensures detections near 0.10 survive YOLO NMS into ByteTrack Stage 2
+  # (B0=0.35, B1_conf=0.10, B2=0.05 are explicitly tested).
+  conf: 0.05
+  iou: 0.50
+  classes: [0]  # COCO class 0: person
+  imgsz: 640
+  device: cuda:0
+
+tracker:
+  method: bytetrack
+  track_high_thresh: 0.50
+  track_low_thresh: 0.10
+  new_track_thresh: 0.60
+  track_buffer: 30
+  match_thresh: 0.80
+  fuse_score: true
+  min_track_frames: 3
+
+reid:
+  arch: osnet_x1_0
+  weights: osnet_x1_0_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter.pth
+  weights_path: ${PROJECT_ROOT}/weights/osnet_x1_0_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter.pth
+  input_size: [256, 128]  # [height, width]
+  batch_size: 64
+  device: cuda:0
+  normalize: true
+  pooling: quality_weighted  # supported: "mean", "confidence_weighted", "quality_weighted"
+  flip_tta: false
+
+association:
+  similarity_metric: cosine
+  similarity_threshold: 0.65
+  default_time_window_sec: [0.0, 60.0]
+  use_topology: true
+  use_hungarian: true
+  assignment_mode: pre_gated_dummy  # "legacy_forced" | "pre_gated_dummy"
+  temporal_prior_weight: 0.0
+  enable_same_cam_stitching: true
+  stitch_max_gap_sec: 5.0
+  stitch_min_sim: 0.70
+  stitch_max_speed_px_per_sec: 450.0
+  transitive_consistency_check: true
+  overlap_min_sec: 0.0
+  overlap_sync_tolerance_sec: 0.5
+
+privacy:
+  anonymous_prefix: Anon-
+  blur_head: true
+  blur_kernel_size: 25
+  retain_raw_crops: false
+
+web:
+  host: 127.0.0.1
+  port: 8000

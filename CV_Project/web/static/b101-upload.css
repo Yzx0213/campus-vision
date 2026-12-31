@@ -1,0 +1,72 @@
+/* New video analysis. Keep the recording controls and the action together. */
+#tab-overview .work{align-items:start}
+#build-tasks .section-head,#queue-panel .section-head{margin-bottom:15px}
+#b101-form{gap:16px}
+#b101-form .field{font-size:13px;font-weight:600;gap:6px}
+#b101-form .b-input-head{grid-template-columns:minmax(0,1fr) minmax(104px,26%);gap:12px}
+#b101-form select,#b101-form input:not([type=checkbox]){height:38px;padding:6px 10px;background:var(--paper);color:var(--body);font-weight:450}
+#b101-form input[type=file]{height:auto;padding:7px 8px;background:var(--pale);text-overflow:ellipsis;cursor:pointer;min-width:0}
+#b101-form input::file-selector-button{font:inherit;color:var(--brand);background:var(--tint);border:1px solid var(--tintrule);border-radius:5px;padding:5px 8px;margin-right:8px;cursor:pointer}
+#b101-form [aria-invalid=true]:not([type=file]){border-color:var(--warn)}
+#b101-form select:disabled{background:var(--mist)}
+.b-privacy small{display:block;margin-top:5px;line-height:1.6}
+#b101-form .field-grid{gap:12px}
+#b101-form #b101-advanced{border-block:1px solid var(--line);padding:10px 0}
+#b101-form #b101-advanced summary{font-size:13px;font-weight:600;padding:3px 1px}
+#b101-advanced-label{float:right;font-weight:400;color:var(--muted);font-size:12px}
+#b101-advanced>.stack{gap:12px;padding:2px 0 5px}
+#b101-hint,#b101-mode-note,#b101-trim{margin-top:-5px;line-height:1.6}
+#b101-cal-files{border:1px solid var(--line);border-radius:9px;padding:10px 12px;display:grid;gap:8px;font-size:13px}
+#b101-cal-files .row{align-items:center}
+#b101-form .note{justify-content:space-between;align-items:center;padding:7px 10px;line-height:1.45}
+#b101-form .note button{flex:none;min-height:22px;padding:2px 4px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+#b101-send{width:100%;min-height:42px;font-size:14px}
+#b101-send:not(:disabled){background:var(--brand);color:var(--paper);border-color:var(--brand)}
+#b101-send:not(:disabled):hover{filter:brightness(.94)}
+#b101-saved{background:var(--panel);padding:12px 14px;border:1px solid var(--line);border-radius:10px;display:flex;justify-content:space-between;gap:8px 12px;align-items:center;flex-wrap:wrap}
+#b101-saved b{font-size:13px}
+#b101-saved small{display:block;font-size:12px;margin-top:3px}
+#b101-saved button{color:var(--brand);border-color:var(--tintrule)}
+#task-banner .state-box{margin-bottom:14px;flex-wrap:wrap;gap:8px;padding:12px}
+#task-banner .state-box>div{min-width:130px}
+#task-banner:has(.note){margin-bottom:12px}
+#queue-panel #task-list{max-height:230px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+#queue-panel #task-list .job{padding-block:10px;position:relative}
+#queue-panel #task-list .job:first-child{padding-top:0}
+#queue-panel #task-list .job:last-child{padding-bottom:0}
+#queue-panel #task-list .job b{font-size:13px}
+#queue-panel #task-list .job small{font-size:12px;color:var(--muted)}
+#queue-panel #task-list .job p{font-size:12.5px;color:var(--body);max-width:calc(100% - 86px)}
+#queue-panel #task-list .job button{position:absolute;bottom:9px;right:0}
+#queue-panel #task-list .job:last-child button{bottom:0}
+#queue-panel #plan{padding:12px 14px;margin-top:16px}
+#queue-panel #plan dl{margin:7px 0}
+#queue-panel #plan dl>div{padding:6px 0}
+#queue-panel #plan p{line-height:1.6}
+#queue-panel #plan dt{align-items:center}
+#history-scope{font-size:13px;min-height:31px;padding-block:4px}
+#history-panel{scroll-margin-top:80px}
+#history-panel .section-head{flex-wrap:wrap}
+#tab-overview #task-banner{scroll-margin-top:84px}
+@media(max-width:760px){
+ #b101-form{gap:13px}
+ #b101-form .field-grid{gap:10px}
+ #b101-form select{font-size:12.5px}
+ #b101-form #b101-advanced{padding-block:9px}
+ #queue-panel #task-list{max-height:265px}
+ #tab-overview #task-banner,#history-panel{scroll-margin-top:114px}
+ #history-scope{max-width:148px}
+}
+@media(max-width:540px){
+ #b101-form .field-grid.b-input-head,#b101-form #b101-uploads,#b101-cal-files .field-grid,#b101-form .b-rank-config{grid-template-columns:1fr}
+ #b101-form #b101-uploads .field{gap:4px}
+ #b101-form select,#b101-form input:not([type=checkbox]){padding-inline:6px}
+ #b101-form .field{font-size:12.5px}
+ #b101-form input[type=file]{padding:5px}
+ #b101-form .note{font-size:12px}
+ #b101-cal-files{padding:8px}
+ #b101-send{min-height:40px}
+ #queue-panel #plan{padding:10px}
+ #queue-panel #task-list .job button{position:static}
+ #queue-panel #task-list .job p{max-width:none}
+}
